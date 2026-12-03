@@ -31,8 +31,8 @@ Retention — share of users who come back later
 Churn — rate at which users stop using or paying
 Funnel — steps to a goal; shows where users leave
 Activation — when a new user first gets real value
-NPS — % promoters minus % detractors (0-10 scale)
-MVP — smallest product to test if people want it
+NPS (Net Promoter Score) — promoters - detractors
+MVP (minimum viable product) — smallest test
 Product-market fit — users need it and tell others
 Jobs to be done — users "hire" products for a task
 User story — "as a user, I want X, so that Y"
@@ -49,9 +49,9 @@ Correlation ID — ID tying all logs of one request
 High cardinality — a label with very many values
 Error rate — share of requests that fail
 Synthetic monitoring — fake users that test prod
-SLI — a service health number, like success rate
-SLO — SLI target, like 99.9% success in 30 days
-SLA — uptime promise to customers, with a penalty
+SLI (service level indicator) — e.g. success rate
+SLO (service level objective) — SLI target: 99.9%
+SLA (service level agreement) — promise + penalty
 Error budget — how much failure the SLO allows
 Burn rate — how fast you use the error budget
 Nines — uptime as 9s: 99.9% = ~43 min down/month
@@ -73,8 +73,8 @@ Status page — public page on what is broken now
 Blameless postmortem — no-blame incident review
 Root cause analysis — find the deepest cause
 Five whys — ask "why" again until a fixable cause
-MTTR — mean time to recover after a failure
-MTTD — mean time to notice something is broken
+MTTR (mean time to recover) — after a failure
+MTTD (mean time to detect) — to notice a failure
 DORA metrics — 4 delivery speed and safety metrics
 Hotfix — urgent fix that skips the normal release
 Cherry-pick — copy one commit to another branch
@@ -91,5 +91,5 @@ Readiness probe — is the service ready for traffic
 Liveness probe — is it stuck? if so, restart it
 Headroom — spare capacity above normal load
 Game day — break things on purpose to practice
-RPO — how much recent data you can afford to lose
-RTO — how long you may be down after a disaster
+RPO (recovery point objective) — data you may lose
+RTO (recovery time objective) — allowed downtime

@@ -42,7 +42,7 @@ Hit confirm — see a hit land, then do the combo
 Telegraph — a clear sign that an enemy will attack
 Readability — how easily players see what happens
 Lock delay — time a landed block can still move
-DAS — delayed auto shift: hold, wait, auto-repeat
+DAS (delayed auto shift) — hold, wait, auto-repeat
 Bag randomizer — all 7 pieces shuffled, then again
 Pseudo-random distribution — odds rise each miss
 Pity timer — a rare drop is certain after N fails
@@ -58,11 +58,11 @@ Camera dead zone — middle area the camera ignores
 Camera look-ahead — camera aims ahead of your path
 Camera collision — camera pulls in to avoid walls
 Lock-on — camera and attacks stay on one enemy
-FOV kick — the view widens briefly, as on a sprint
+FOV (field of view) kick — view widens on a sprint
 Sense of speed — how fast motion feels to you
 Bullet time — slow motion that gives time to act
 Root motion — the animation moves the character
-Foot IK — legs bend so feet fit stairs and slopes
+Foot IK (inverse kinematics) — feet fit stairs
 Blend tree — mixes animations by values like speed
 Motion matching — picks the best clip each frame
 Procedural animation — code-made motion, not clips

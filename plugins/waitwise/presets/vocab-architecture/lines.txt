@@ -14,8 +14,8 @@ Liskov substitution — subclass works as its parent
 Interface segregation — small interfaces, not big
 Law of Demeter — talk only to near neighbors
 Composition over inheritance — combine small parts
-DRY — don't repeat yourself: one place per fact
-YAGNI — don't build what you only guess you need
+DRY (don't repeat yourself) — one place per fact
+YAGNI (you aren't gonna need it) — skip guesses
 Rule of three — share code at the third copy
 Wrong abstraction — shared code that fits no one
 Big ball of mud — no structure, all depends on all
