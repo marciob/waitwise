@@ -11,6 +11,10 @@ Commands:
 Options for apply:
   --mode replace|append     replace hides the default verbs (default: replace).
 
+Options for apply and restore:
+  --all-configs             Do it in every Claude Code config folder that this
+                            script finds (see "other_config_dirs" in status).
+
 Only the "spinnerVerbs" key in settings.json is changed. The previous value is
 saved once, so "restore" can put it back.
 """
@@ -26,8 +30,30 @@ PRESETS_DIR = PLUGIN_ROOT / "presets"
 MAX_LEN = 110
 
 
-def config_dir():
+_target = None  # The config folder to change, when --all-configs is used.
+
+
+def current_config_dir():
     return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+
+
+def config_dir():
+    return _target or current_config_dir()
+
+
+def found_config_dirs():
+    """The current config folder, then ~/.claude and every ~/.claude-* folder with a settings.json."""
+    home = Path.home()
+    candidates = [current_config_dir(), home / ".claude"] + sorted(home.glob(".claude-*"))
+    out, seen = [], set()
+    for d in candidates:
+        if not (d.is_dir() and (d / "settings.json").is_file()) and d != current_config_dir():
+            continue
+        key = d.resolve()
+        if key not in seen:
+            seen.add(key)
+            out.append(d)
+    return out
 
 
 def settings_path():
@@ -134,6 +160,7 @@ def cmd_status(_):
     sv = settings.get("spinnerVerbs")
     print(json.dumps({
         "settings": str(settings_path()),
+        "other_config_dirs": [str(d) for d in found_config_dirs()[1:]],
         "installed_by_waitwise": state is not None,
         "source": state and state.get("source"),
         "mode": sv and sv.get("mode"),
@@ -142,9 +169,12 @@ def cmd_status(_):
     }, indent=2, ensure_ascii=False))
 
 
-def cmd_restore(_):
+def cmd_restore(args):
     state = read_json(state_path(), None)
     if state is None:
+        if args.all_configs:
+            print(f"Nothing to restore in {config_dir()}")
+            return
         fail("waitwise has not installed anything, so there is nothing to restore.")
     settings = read_json(settings_path(), {})
     if state.get("previous") is None:
@@ -164,11 +194,20 @@ def main():
     a.add_argument("--preset")
     a.add_argument("--file")
     a.add_argument("--mode", choices=["replace", "append"], default="replace")
+    a.add_argument("--all-configs", action="store_true")
     a.set_defaults(func=cmd_apply)
     sub.add_parser("status").set_defaults(func=cmd_status)
-    sub.add_parser("restore").set_defaults(func=cmd_restore)
+    r = sub.add_parser("restore")
+    r.add_argument("--all-configs", action="store_true")
+    r.set_defaults(func=cmd_restore)
     args = p.parse_args()
-    args.func(args)
+    if getattr(args, "all_configs", False):
+        global _target
+        for d in found_config_dirs():
+            _target = d
+            args.func(args)
+    else:
+        args.func(args)
 
 
 if __name__ == "__main__":

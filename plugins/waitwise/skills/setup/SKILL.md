@@ -17,16 +17,22 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --preset <id>[,<id>...] [
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --file <path> [--mode replace|append]
 ```
 
+Add `--all-configs` to `apply` or `restore` to do it in every Claude Code config folder that the script finds.
+
+## Other Claude Code accounts
+
+Some users have more than one config folder, for example `~/.claude` and `~/.claude-work`, one for each account. Each folder has its own spinner list. Before the first `apply` or `restore`, run `status`. If `other_config_dirs` is not empty, ask with AskUserQuestion whether to do the change in all of them. Name the folders in the question. If the user says yes, add `--all-configs`. You can ask this question in the same AskUserQuestion call as another question.
+
 ## Shortcuts
 
 If the user gave an argument (`$ARGUMENTS`), do this and stop:
-- `restore`: run `restore` and tell the user the old spinner is back.
+- `restore`: see "Other Claude Code accounts", run `restore`, and tell the user the old spinner is back.
 - `status`: run `status` and describe the result in one or two sentences.
-- One preset id, or several separated by commas: run `apply --preset <ids>` and go to step 4.
+- One preset id, or several separated by commas: see "Other Claude Code accounts", run `apply --preset <ids>`, and go to step 4.
 
 ## Steps
 
-1. Run `list` to get the presets.
+1. Run `list` to get the presets, and `status` to find other config folders.
 2. Use AskUserQuestion to ask which use case the user wants. AskUserQuestion shows at most 4 options, so ask in two steps:
    1. Ask for the group. Make one option for each `group` value in the preset list, and describe it with the names of its presets. Also add one option labeled "Custom theme", described as "Tell me a theme and I write the list for you".
    2. If the user selected a group with more than one preset, ask for the preset in that group. Use the preset `name` as the label and the `description` plus the line count as the description. If the group has more than 4 presets, show the 3 most likely ones; the user can type another one in "Other".
@@ -35,7 +41,7 @@ If the user gave an argument (`$ARGUMENTS`), do this and stop:
    - **A preset**: run `apply --preset <id>`.
    - **Subgroups**: run `apply --preset <id>,<id>,...` with every preset in the selected subgroups. "All areas" selects every preset in the group.
    - **Custom theme**: follow "Write a custom list" below.
-4. Tell the user what is installed now and that they can see it in the spinner of their next message. Also tell them how to undo it: `/waitwise:setup restore`.
+4. Tell the user what is installed now, and in which config folders. Tell them that they can see it in the spinner of their next message. Also tell them how to undo it: `/waitwise:setup restore`.
 
 Use `--mode replace` (the default), which hides Claude Code's default verbs. Use `--mode append` only if the user wants to keep the default verbs mixed in.
 
