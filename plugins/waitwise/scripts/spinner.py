@@ -27,7 +27,9 @@ from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_DIR = PLUGIN_ROOT / "presets"
-MAX_LEN = 110
+# Claude Code adds "… (1m 05s · ↓ 1.2k tokens)" after the line. A longer line
+# wraps on an 80-column terminal, and the text jumps while the counter grows.
+MAX_LEN = 50
 
 
 _target = None  # The config folder to change, when --all-configs is used.
@@ -135,6 +137,10 @@ def cmd_apply(args):
         source = f"file:{lines_files[0].resolve()}"
     lines = list(dict.fromkeys(l for f in lines_files for l in load_lines(f)))
     too_long = [l for l in lines if len(l) > MAX_LEN]
+    if too_long:
+        fail(f"{len(too_long)} lines are over {MAX_LEN} characters, for example: {too_long[0]!r}. "
+             "A longer line wraps on an 80-column terminal and jumps while the spinner runs. "
+             "Shorten them. Nothing was changed.")
 
     settings = read_json(settings_path(), {})
     state = read_json(state_path(), None)
@@ -150,8 +156,6 @@ def cmd_apply(args):
     write_json_atomic(state_path(), state)
 
     print(f"Installed {len(lines)} lines from {source} (mode: {args.mode}) into {settings_path()}")
-    if too_long:
-        print(f"warning: {len(too_long)} lines are over {MAX_LEN} characters and do not fit on one row of a 120-column terminal.")
 
 
 def cmd_status(_):

@@ -1,95 +1,95 @@
-Feature flag — a config switch that turns a feature on or off with no deploy, so unfinished work stays hidden
-Kill switch — a flag that turns a broken feature off at once in production, with no deploy and no rollback
-Dark launch — when new code runs in production but users cannot see it, so you test it with real load first
-Canary release — when a new version gets a small part of the traffic first, so you watch it before all users
-Blue-green deployment — two copies of production: you move traffic to the new one and can move it back at once
-Rollback — when you put the last good version back into production because the new one is broken
-Roll forward — when you fix a bad release with a new release, not by going back to the old version
-Progressive rollout — when a feature goes to 1%, then 10%, then 100% of users, with a check at each step
-Ring deployment — when a release goes to staff first, then to early users, then to everyone, ring by ring
-Rolling deployment — when you update servers a few at a time, so some always serve traffic during the release
-Zero-downtime deployment — when you release a new version while users keep working, with no outage at all
-Bake time — how long a new release runs on a few servers before it goes wider, so slow problems can show up
-Automated rollback — when the deploy system goes back to the old version by itself if the error rate goes up
-Shadow traffic — when real requests are copied to the new version to compare, but users get the old answers
-A/B test — when two random groups of users see two versions, and you compare which one gets better results
-Control group — the users in an experiment who get no change, so you can compare the change against them
-Holdout group — users kept away from a feature for months, so you can measure its long-term effect
-Statistical significance — when a result is unlikely to come from chance alone, so the difference is real
-Minimum detectable effect — the smallest change a test can find with your traffic: small gains need more users
-Sample ratio mismatch — when A/B test groups are not the sizes you planned, a sign that the test is broken
-Peeking — when you stop an A/B test the moment it looks good, which makes false wins much more likely
-Novelty effect — when users try a feature only because it is new, and the gain fades after a few weeks
-Multi-armed bandit — an experiment that sends more traffic to the version that wins while the test still runs
-Twyman's law — a number that looks surprising or too good is usually wrong, so check the data before you cheer
-Guardrail metric — a number that must not get worse in a test, like crash rate, even if the goal improves
-North star metric — the one number a product team uses to track the value users get, like weekly active users
-Vanity metric — a number that looks good but does not help you decide anything, like total signups ever
-Leading indicator — a number that moves early and predicts a later result, like activation predicts retention
-Cohort analysis — when you group users by the week they joined and compare how each group behaves over time
-Retention — the share of users who come back after some time, like the share still active 30 days after signup
-Churn — the rate at which users or customers stop using or paying for a product
-Funnel — the steps a user takes to reach a goal, so you can see at which step most people leave
-Activation — the moment a new user first gets real value from the product, like sending a first message
-NPS — Net Promoter Score: users rate from 0 to 10 if they would recommend you; promoters minus detractors
-MVP — minimum viable product: the smallest version you can ship to learn if people want the product
-Product-market fit — when a product meets a real need so well that users stay and tell others without a push
-Jobs to be done — the idea that users "hire" a product to make progress on a task, not because of its features
-User story — a need from the user's view: as a buyer, I want to save my cart, so I can buy later
-Acceptance criteria — the conditions a feature must meet for the team to call it finished
-Definition of done — the list every task must pass to be complete, like tested, reviewed and deployed
-Scope creep — when new requests keep growing a project after it starts, so it ships late or never
-Dogfooding — when the team uses its own product every day, so it finds problems before customers do
-Feature parity — when a new version can do all the old one did, often a must before you turn the old one off
-Entitlement — what a customer's plan allows them to use, checked in code, like a seat limit on the free plan
-Pre-mortem — before a launch, the team imagines it failed and lists why, to find the risks early
-Observability — how well you can find out why a system misbehaves from its logs, metrics and traces alone
-Structured logging — when log lines are key-value data, not free text, so you can search and filter them
-Correlation ID — an ID passed with a request through all services, so you can find every log line for it
-High cardinality — when a metric label has many values, like user ID, which makes metrics slow and costly
-Golden signals — the four things to watch on a service: latency, traffic, errors and saturation
-Synthetic monitoring — when scripts act as fake users on production all day, so you see outages first
-SLI — service level indicator: a number that measures service health, like the share of requests that succeed
-SLO — service level objective: the target for an SLI, like 99.9% of requests succeed over 30 days
-SLA — service level agreement: a promise to customers with a penalty, like money back if uptime is below 99.9%
-Error budget — the failure your SLO allows: when it is used up, you stop new releases and fix reliability
-Burn rate — how fast you use the error budget: at a burn rate of 10, a 30-day budget is gone in 3 days
-Nines — how uptime is counted: 99.9%, or three nines, allows about 43 minutes of downtime per month
-Graceful degradation — when one part fails and the rest still works, like search is down but checkout works
-Fallback — what the system does when a part fails, like show cached prices when the price service is down
-Toil — manual, repeated ops work that grows with the service and that a script could do instead
-Runbook — step-by-step instructions for one known problem, so anyone on call can fix it at 3 a.m
-On-call — when an engineer must answer production alerts during set hours, day or night
-Alert fatigue — when there are so many alerts that people stop reacting to them and miss the real one
-Actionable alert — an alert that needs a person to act now; if nobody must act, it belongs on a dashboard
-Symptom-based alerting — when you alert on what users feel, like errors, not on causes like high CPU
-Flapping — when an alert goes on and off again and again near its limit, which makes noise and hides real ones
-Dead man's switch — an alert that fires when an expected signal stops, so a dead cron job cannot fail silently
-Escalation policy — the rules for who gets paged next if the first on-call person does not answer in time
-Incident commander — the one person who leads an incident response and makes decisions while others fix
-Severity level — a label like SEV1 or SEV3 that says how bad an incident is and how fast people must react
-Mitigation — when you stop the harm of an incident first, like with a rollback, before you find the real cause
-Status page — a public page that tells customers what is broken and what you are doing about it
-Blameless postmortem — a review after an incident that looks for causes in the system, not a person to blame
-Root cause analysis — the work to find the deepest reason for a failure, not only the first thing that broke
-Five whys — when you ask "why" again and again after a failure until you reach a cause you can fix
-MTTR — mean time to recovery: how long it takes on average to restore service after a failure
-MTTD — mean time to detect: how long it takes on average to notice that something is broken
-DORA metrics — four delivery numbers: deploy frequency, lead time, change failure rate and time to restore
-Hotfix — a small urgent fix that goes to production outside the normal release process
-Cherry-pick — when you copy one commit from one branch to another, like a fix into a release branch
-Release branch — a branch cut to prepare one version, so only fixes go in while main keeps moving
-Release candidate — a build that becomes the final release if testers find no serious bugs in it
-Release train — when releases leave on a fixed schedule, and a feature that is not ready waits for the next
-Code freeze — a period when no new changes may merge, often before a big launch or a holiday
-Trunk-based development — when everyone merges small changes into main often, and flags hide new work
-Continuous delivery — when every change that passes the tests is ready to go to production with one click
-Continuous deployment — when every change that passes the tests goes to production by itself, with no human
-Infrastructure as code — when servers, networks and settings are defined in files and reviewed like code
-Configuration drift — when servers that should be the same slowly differ because of manual changes over time
-Readiness probe — a check that says if a service can take traffic now, so it gets no requests while it starts
-Liveness probe — a check that says if a process is stuck, so the platform restarts it
-Headroom — the spare capacity you keep above normal load, so a traffic spike does not take the service down
-Game day — a planned exercise where the team breaks something on purpose to practice the incident response
-RPO — recovery point objective: how much recent data you can afford to lose in a disaster, like the last 5 min
-RTO — recovery time objective: how long the service may be down after a disaster before it must be back
+Feature flag — turn a feature on or off, no deploy
+Kill switch — flag that shuts off a broken feature
+Dark launch — new code runs live, unseen by users
+Canary release — new version to a few users first
+Blue-green deploy — swap to a ready copy, or back
+Rollback — put the last good version back live
+Roll forward — fix a bad release with a new one
+Progressive rollout — 1%, then 10%, then all users
+Ring deployment — staff, then beta users, then all
+Rolling deployment — update servers in batches
+Zero-downtime deployment — release with no outage
+Bake time — wait on few servers before going wide
+Automated rollback — deploy self-reverts on errors
+Shadow traffic — copy live requests to new version
+A/B test — compare two versions on two user groups
+Control group — test users who get no change
+Holdout group — users kept off a feature long-term
+Statistical significance — unlikely to be chance
+P-value — chance of this result if no real effect
+Sample ratio mismatch — group sizes off plan: bug
+Peeking — stopping a test early when it looks good
+Novelty effect — gain that fades as newness goes
+Multi-armed bandit — shifts traffic to the winner
+Twyman's law — too-good numbers are usually wrong
+Guardrail metric — a number a test must not worsen
+North star metric — the one number for user value
+Vanity metric — looks good, helps no decision
+Leading indicator — early sign of a later result
+Cohort analysis — compare users by join week
+Retention — share of users who come back later
+Churn — rate at which users stop using or paying
+Funnel — steps to a goal; shows where users leave
+Activation — when a new user first gets real value
+NPS — % promoters minus % detractors (0-10 scale)
+MVP — smallest product to test if people want it
+Product-market fit — users need it and tell others
+Jobs to be done — users "hire" products for a task
+User story — "as a user, I want X, so that Y"
+Acceptance criteria — checks a feature must pass
+Definition of done — checks every task must pass
+Scope creep — new requests keep growing a project
+Dogfooding — the team uses its own product daily
+Feature parity — new version does all the old did
+Entitlement — what a customer's plan lets them use
+Pre-mortem — imagine the launch failed, list why
+Observability — how well you can tell why it broke
+Structured logging — key-value logs, not free text
+Correlation ID — ID tying all logs of one request
+High cardinality — a label with very many values
+Error rate — share of requests that fail
+Synthetic monitoring — fake users that test prod
+SLI — a service health number, like success rate
+SLO — SLI target, like 99.9% success in 30 days
+SLA — uptime promise to customers, with a penalty
+Error budget — how much failure the SLO allows
+Burn rate — how fast you use the error budget
+Nines — uptime as 9s: 99.9% = ~43 min down/month
+Graceful degradation — one part fails, rest works
+Fallback — what runs when a part fails
+Toil — manual, repeated ops work a script could do
+Runbook — steps to fix one known problem
+On-call — duty to answer alerts in set hours
+Alert fatigue — too many alerts; people tune out
+Actionable alert — alert that needs action now
+Symptom-based alerting — alert on what users feel
+Flapping — alert that keeps going on and off
+Dead man's switch — alert when a heartbeat stops
+Escalation policy — who is paged if no one answers
+Incident commander — the leader of an incident
+Severity level — how bad an incident is, like SEV1
+Mitigation — stop the harm first, fix cause later
+Status page — public page on what is broken now
+Blameless postmortem — no-blame incident review
+Root cause analysis — find the deepest cause
+Five whys — ask "why" again until a fixable cause
+MTTR — mean time to recover after a failure
+MTTD — mean time to notice something is broken
+DORA metrics — 4 delivery speed and safety metrics
+Hotfix — urgent fix that skips the normal release
+Cherry-pick — copy one commit to another branch
+Release branch — one version's branch: fixes only
+Release candidate — build that ships if no bugs
+Release train — releases on a fixed schedule
+Code freeze — a time when no new changes may merge
+Trunk-based development — merge to main daily
+Continuous delivery — any passing change can ship
+Continuous deployment — passing changes auto-ship
+Infrastructure as code — servers defined in files
+Configuration drift — same servers slowly differ
+Readiness probe — is the service ready for traffic
+Liveness probe — is it stuck? if so, restart it
+Headroom — spare capacity above normal load
+Game day — break things on purpose to practice
+RPO — how much recent data you can afford to lose
+RTO — how long you may be down after a disaster

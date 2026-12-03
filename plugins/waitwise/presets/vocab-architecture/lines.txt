@@ -1,99 +1,99 @@
-Blast radius — how much breaks when one change goes wrong, so small modules keep a bad deploy contained
-Strangler fig — when you replace an old system piece by piece behind the same entry point, until none is left
-Single source of truth — one place owns each fact, so a price changed there is right everywhere else
-Coupling — how much one part of the code must change when another part changes
-Cohesion — how well the code inside one module belongs together and serves one clear purpose
-Separation of concerns — each part handles one job, so the UI code does not also write to the database
-Leaky abstraction — when a simple interface still forces you to know the messy details under it
-Dependency injection — you pass a part its dependencies from outside, so a test can swap the real mailer
-Inversion of control — when a framework calls your code, instead of your code calling the framework
-Dependency inversion — high-level code depends on an interface, not on the concrete class that does the work
-Single responsibility principle — a module should have only one reason to change
-Open-closed principle — you add new behavior by adding code, not by editing code that already works
-Liskov substitution — a subclass must work anywhere its parent works, with no surprises for the caller
-Interface segregation — many small interfaces are better than one big one that forces unused methods on you
-Law of Demeter — code talks only to its near neighbors, so no long a.getB().getC().run() chains
-Composition over inheritance — you build behavior by combining small objects, not by deep class trees
-DRY — "don't repeat yourself": each piece of knowledge lives in one place in the code
-YAGNI — "you aren't gonna need it": do not build features for needs you only guess about
-Rule of three — you wait for the third copy of similar code before you extract a shared abstraction
-Wrong abstraction — when shared code fits no caller well, and copied code would have cost less
-Big ball of mud — a system with no clear structure, where everything depends on everything else
-God object — one class that knows and does too much, so almost every change has to touch it
-Anemic domain model — when objects hold only data and all the business rules live in separate services
-Domain-driven design — you shape the code around the business and the words that its experts use
-Bounded context — a clear border inside which a word like "customer" has one exact meaning
-Ubiquitous language — developers and business people use the same words, in meetings and in the code
-Aggregate — a group of objects that change together as one unit, with one root that guards the rules
-Value object — an object defined only by its values, like Money(10, "EUR"), with no identity of its own
-Entity — an object with an identity that stays the same while its data changes, like a user account
-Anti-corruption layer — a translation layer that keeps an outside system's model out of your own code
-Shared kernel — a small part of the model that two teams share and agree to change only together
-Hexagonal architecture — core logic in the center, with ports and adapters for the database, UI, and APIs
-Clean architecture — dependencies point inward, so business rules know nothing of frameworks or databases
-Layered architecture — code split into layers like UI, logic, and data, where each calls only the one below
-Modular monolith — one deployable app split into modules with strict borders between them
-Microservices — small services that each deploy alone and own their data, at the cost of network calls
-Distributed monolith — when services are split but must still deploy together, so you pay for both designs
-Conway's law — systems copy the communication structure of the teams that build them
-Facade — a simple interface in front of a complex subsystem, so callers make one call instead of ten
-Adapter — a wrapper that converts one interface into the different one that the caller expects
-Strategy pattern — you pass in the algorithm as an object, so you can swap tax rules without if-else chains
-Observer pattern — objects subscribe to another object and get told each time it changes
-Decorator pattern — you wrap an object to add behavior, like logging, without changing its class
-Factory — a function or class whose job is to create objects, so callers need not know the concrete type
-Builder pattern — you build a complex object step by step, instead of one constructor with ten parameters
-Singleton — a class with only one instance for the whole app, which acts like a hidden global variable
-Repository pattern — a collection-like interface for stored objects, so domain code does not write SQL
-Command pattern — a request wrapped as an object, so you can queue it, log it, or undo it
-Template method — a parent class sets the steps of an algorithm and subclasses fill in some of them
-Null object pattern — an object that safely does nothing, so callers do not need null checks everywhere
-Middleware — code that runs between a request and its handler, like auth or logging for every route
-Plugin architecture — a small core that loads extra features through a fixed extension interface
-Branch by abstraction — you put an interface around old code, build the new version behind it, then switch
-Parallel change — you add the new form, move all callers to it, then remove the old one: expand, then contract
-Backward compatibility — new versions still work with old clients, so an update does not break old apps
-Breaking change — a change that forces callers to update their code, or their code fails
-Semantic versioning — version numbers as MAJOR.MINOR.PATCH, where a major bump warns of breaking changes
-Deprecation — you mark a feature as old and planned for removal, so users have time to move away
-API contract — the promised inputs, outputs, and errors of an API that callers can rely on
-Contract-first design — you write the API spec before the code, so client and server teams can work at once
-Hyrum's law — with enough users, someone depends on every behavior of your API, even ones you never promised
-Robustness principle — be strict in what you send and tolerant in what you accept, also called Postel's law
-Tolerant reader — a client that reads only the fields it needs, so new fields in a response do not break it
-Principle of least astonishment — code should do what its name suggests, with no surprise side effects
-Side effect — when a function changes something outside itself, like a file, a global, or a remote server
-Pure function — gives the same output for the same input and changes nothing outside itself
-Immutability — data cannot change after it is made, so you create a new copy instead of editing in place
-Functional core, imperative shell — pure logic in the center, with all input and output at a thin outer edge
-Command-query separation — a method either changes state or returns data, but never both
-CQRS — separate models for writing and for reading data, so each can be shaped for its own job
-Tell, don't ask — you tell an object what to do, instead of reading its data and deciding for it
-Information hiding — a module hides design choices likely to change, so other modules cannot depend on them
-Primitive obsession — when you use plain strings and numbers for domain ideas, like an email as a raw string
-Shotgun surgery — when one small change forces edits in many files across the codebase
-Feature envy — when a method uses another class's data more than its own, so it probably belongs there
-Code smell — a surface sign in the code that often points to a deeper design problem
-Technical debt — the future cost of shortcuts taken now, paid back later as slower and riskier changes
-Refactoring — you change the structure of code without changing what it does
-Circular dependency — when module A needs B and B needs A, so neither can change or load alone
-Stable dependencies principle — modules that change often should depend on stable ones, never the reverse
-Cross-cutting concern — a need that touches many modules, like logging, auth, or error handling
-Convention over configuration — the framework assumes sensible defaults, so you set only what differs
-Vertical slice — code grouped by feature, from UI to database, instead of by technical layer
-Backend for frontend — a separate backend for each client, so the mobile app gets data shaped for mobile
-Data transfer object — a simple object that only carries data across a boundary, with no business logic
-Domain event — a record that something important happened in the business, like OrderPlaced
-Event-driven architecture — parts talk by publishing events, not by calling each other directly
-State machine — fixed states and allowed moves between them, so an order cannot jump from draft to shipped
-Make illegal states unrepresentable — you design types so that invalid combinations cannot even be written
-Parse, don't validate — you turn raw input into a typed value once, so later code never has to check it again
-Fail fast — when code stops at the first sign of bad input, so the bug shows up near its cause
-Guard clause — an early return at the top of a function for bad cases, so the main path stays flat
-Accidental complexity — difficulty that comes from your tools and design, not from the problem itself
-Chesterton's fence — do not remove code that looks useless until you know why it was put there
-Gall's law — a complex system that works always grew from a simple system that worked
-Architecture decision record — a short note that records a design choice, its context, and why it was made
-Walking skeleton — a tiny version of the system that runs end to end through every layer before features
-Temporal coupling — when calls must happen in a hidden order, like init() before use, or the code breaks
-Deep module — a module with a small, simple interface that hides a lot of work behind it
+Blast radius — what breaks when one change fails
+Strangler fig — replace old code piece by piece
+Single source of truth — one place owns each fact
+Coupling — how much A must change when B does
+Cohesion — how well a module's code fits one job
+Separation of concerns — each part does one job
+Leaky abstraction — hides details, but not fully
+Dependency injection — pass in what a part needs
+Inversion of control — framework calls your code
+Dependency inversion — depend on interfaces only
+Single responsibility — one reason to change
+Open-closed principle — extend it, don't edit it
+Liskov substitution — subclass works as its parent
+Interface segregation — small interfaces, not big
+Law of Demeter — talk only to near neighbors
+Composition over inheritance — combine small parts
+DRY — don't repeat yourself: one place per fact
+YAGNI — don't build what you only guess you need
+Rule of three — share code at the third copy
+Wrong abstraction — shared code that fits no one
+Big ball of mud — no structure, all depends on all
+God object — one class that does too much
+Anemic domain model — objects hold data, no rules
+Domain-driven design — code shaped by the business
+Bounded context — where a word has one meaning
+Ubiquitous language — same words in talk and code
+Aggregate — objects changed as one, via a root
+Value object — defined by its values, no identity
+Entity — keeps its identity as data changes
+Anti-corruption layer — translates outside models
+Shared kernel — model part two teams co-own
+Hexagonal architecture — core + ports and adapters
+Clean architecture — dependencies point inward
+Layered architecture — layers call only downward
+Modular monolith — one app, strict module borders
+Monolith — one app built and deployed as one unit
+Microservices — small services that deploy alone
+Distributed monolith — split, yet deploys together
+Conway's law — systems copy the team structure
+Facade — simple front for a complex subsystem
+Adapter — converts one interface to another
+Strategy pattern — pass the algorithm as an object
+Observer pattern — subscribers get told of changes
+Decorator pattern — wrap an object to add behavior
+Factory — makes objects; hides the exact class
+Builder pattern — build an object step by step
+Singleton — only one instance: a hidden global
+Repository pattern — hides SQL behind a collection
+Command pattern — request as object: queue, undo
+Template method — parent sets steps, child fills
+Null object pattern — do-nothing stand-in for null
+Middleware — runs between request and handler
+Plugin architecture — small core that loads extras
+Branch by abstraction — swap code behind an API
+Parallel change — add new, move callers, drop old
+Backward compatibility — old clients still work
+Breaking change — callers must change their code
+Semantic versioning — X.Y.Z; bump X if it breaks
+Deprecation — marked old, to be removed later
+API contract — promised inputs, outputs, errors
+Contract-first design — write the API spec first
+Hyrum's law — someone relies on every behavior
+Robustness principle — send strict, accept loosely
+Tolerant reader — read only the fields you need
+Principle of least astonishment — no surprises
+Side effect — changes outside the function
+Pure function — same in, same out, no side effects
+Immutability — data never changes; make a new copy
+Encapsulation — keep data private behind methods
+Command-query separation — write or read, not both
+CQRS — separate models for writes and for reads
+Tell, don't ask — tell objects what to do
+Information hiding — hide choices likely to change
+Primitive obsession — raw strings for domain ideas
+Shotgun surgery — one change, edits in many files
+Feature envy — method uses another class's data
+Code smell — sign of a deeper design problem
+Technical debt — shortcuts now, slow changes later
+Refactoring — change structure, not behavior
+Circular dependency — A needs B and B needs A
+Cross-cutting concern — in many modules, like logs
+Convention over configuration — rely on defaults
+Vertical slice — code by feature, not by layer
+Backend for frontend — one backend per client type
+Data transfer object — carries data only, no logic
+Domain event — a business fact, like OrderPlaced
+Event-driven architecture — parts talk by events
+State machine — fixed states and allowed moves
+Parse, don't validate — turn input into types once
+Fail fast — stop at the first sign of bad input
+Guard clause — early return for bad cases
+Spaghetti code — tangled code with no clear flow
+Accidental complexity — from tools, not the task
+Essential complexity — the task's own difficulty
+Chesterton's fence — learn why before removing it
+Gall's law — working complex systems start simple
+Walking skeleton — tiny version running end to end
+Temporal coupling — hidden call order, like init()
+Deep module — small interface, much work behind it

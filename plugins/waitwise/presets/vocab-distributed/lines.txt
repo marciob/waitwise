@@ -1,97 +1,94 @@
-Linearizability — when every read sees the latest write, as if there were only one copy of the data
-Eventual consistency — when copies of the data may disagree for a while but become the same once writes stop
-Causal consistency — when everyone sees related changes in order, so no reply shows up before its post
-Read-your-writes — when you always see your own change at once, even if other users see it a bit later
-Monotonic reads — when you never see older data after newer data, so a new comment does not vanish on refresh
-Monotonic writes — when the writes of one client are applied in the same order that the client made them
-Sequential consistency — when all nodes see operations in one same order, which may not match real time
-Strict serializability — when transactions act as if run one at a time, in an order that matches real time
-Bounded staleness — when a read may return old data, but never older than a set limit, like 5 seconds
-CAP theorem — when the network splits, a system must choose to stay correct or to stay available, not both
-PACELC — even when the network works, a system must trade lower latency against stronger consistency
-Network partition — when some servers cannot reach others, but the servers on each side keep running
-Split brain — when two nodes both think they are the leader and both accept writes that conflict
-Partial failure — when one part fails and the rest keeps going, so you cannot know if a call worked or not
-Fallacies of distributed computing — false beliefs like "the network is reliable" that cause bugs
-Two Generals' Problem — why two sides can never be sure they agree when the network can lose messages
-Consensus — how a group of servers agrees on one value, even when some of the servers crash
-Raft — a consensus algorithm where an elected leader copies a log of commands to the other nodes
-Paxos — a classic consensus algorithm that is proven correct but famous for being hard to understand and build
-FLP impossibility — the proof that if one node may crash and messages have no time limit, consensus can stall
-Leader election — how nodes pick one node to coordinate the work, and pick a new one when it fails
-Quorum — the minimum number of nodes, usually a majority, that must agree before a read or write counts
-R + W > N — when read and write quorums overlap, so every read reaches at least one copy with the latest write
-Epoch — a number that goes up with each new leader, so nodes can ignore orders from an old leader
-Fencing token — a number that grows with each new lock owner, so storage rejects writes from an old owner
-Lease — a lock that ends by itself after a set time, so a crashed owner does not block others forever
-Distributed lock — a lock shared by many machines, which is only safe with leases and fencing tokens
-Byzantine fault — when a node does not just stop but sends wrong or false messages to the others
-Fail-stop — when a node fails by stopping fully, the easiest kind of failure for other nodes to handle
-State machine replication — when replicas apply the same commands in the same order, so they all end the same
-Total order broadcast — sending messages so that every node gets the same messages in the same order
-Leader-follower replication — when one node takes all writes and copies them to followers that can serve reads
-Multi-leader replication — when several nodes accept writes and sync with each other, so conflicts can happen
-Leaderless replication — when clients send each write to many replicas at once, as in Cassandra and DynamoDB
-Chain replication — when writes enter at the head of a chain of replicas and reads go to the tail
-Synchronous replication — when a write is confirmed only after a replica has it too, so failover loses nothing
-Asynchronous replication — when a write is confirmed before replicas copy it, so a crash can lose new writes
-Replication lag — the delay before a replica shows a write, so a user may not see the post they just made
-Failover — when a replica takes over after the leader fails, ideally without losing any writes
-Geo-replication — copying data to other regions, so users read from near them and survive a region outage
-Read repair — when a read finds an old copy on one replica and fixes it with the newer value
-Anti-entropy — a background job that compares replicas and copies the data that is missing between them
-Merkle tree — a tree of hashes that lets two replicas find which parts of their data differ, quickly
-Hinted handoff — when a node keeps writes for a replica that is down and passes them on when it comes back
-Sloppy quorum — when writes go to any healthy nodes, not the usual replicas, to stay available during failures
-Tunable consistency — when each query chooses how many replicas must answer, trading speed for fresh data
-Last-write-wins — when a conflict keeps the write with the latest timestamp, so other writes are lost silently
-CRDT — a data type that copies can change on their own and always merge with no conflict, like a counter
-Operational transformation — how editors like Google Docs merge live edits from many people by adjusting them
-Tombstone — a marker that says "deleted", kept for a while so replicas do not bring the deleted data back
-Vector clock — a list of counters, one per node, that shows if one event came before another or not
-Lamport timestamp — a counter that orders events so a cause always comes before its effect, with no real clock
-Hybrid logical clock — a timestamp that mixes real time and a counter, so it stays near real time and in order
-Clock skew — when server clocks disagree, so sorting events by timestamp can put them in the wrong order
-TrueTime — the Google Spanner clock that gives a time range with a known error, so it can wait out the doubt
-Chandy-Lamport snapshot — a way to record one consistent state of all nodes while they keep running
-Gossip protocol — when nodes share news by telling a few random peers, who tell others, like a rumor
-Heartbeat — a small message that a node sends at regular times to show that it is still alive
-Failure detector — the part that decides a node is dead, usually after missed heartbeats, and can be wrong
-Gray failure — when a node is partly broken, slow or dropping some requests, but health checks say it is fine
-Partitioning — splitting data across machines by a key, so each machine holds and serves only part of it
-Consistent hashing — a way to map keys to nodes so that adding or removing a node moves only a few keys
-Virtual nodes — when each server owns many small slices of the hash ring, so the load spreads more evenly
-Rendezvous hashing — each key goes to the node with the highest hash score for it, so few keys move on change
-Range partitioning — splitting data by key ranges, so range scans are fast but new keys can overload one node
-Hot partition — when one shard gets most of the traffic, like all the likes for a famous user, and slows down
-Rebalancing — moving data between nodes when nodes are added or removed, so the load stays even
-Scatter-gather — sending a query to all shards at once and merging the answers, so the slowest shard decides
-Cross-shard transaction — a transaction that changes data on more than one shard, so it needs coordination
-Two-phase commit — when a coordinator asks all nodes to prepare, then tells all to commit or all to abort
-Saga — a chain of local transactions where each step has an undo step, in place of one big transaction
-Compensating transaction — an action that undoes an earlier step that already committed, like a refund
-Idempotency — when doing an action twice has the same effect as doing it once, so retries are safe
-Idempotency key — a unique ID sent with a request, so the server can spot a retry and not do the work again
-Idempotent consumer — a consumer that records the IDs of handled messages, so a repeated message has no effect
-At-most-once delivery — when a message is sent once with no retry, so it can be lost but never arrives twice
-At-least-once delivery — when a message is retried until confirmed, so it is never lost but can arrive twice
-Exactly-once semantics — when the effect happens once, usually by at-least-once delivery plus deduplication
-Out-of-order delivery — when messages arrive in a different order, so "deleted" can come before "created"
-Ordering key — a key that keeps related messages in order, like all events of one order in one partition
-Ack — when a consumer confirms it handled a message, so the broker can delete it and not send it again
-Visibility timeout — how long a queue hides a taken message; if the worker does not confirm, others get it
-Dead letter queue — where messages go after they fail too many times, so they stop blocking the main queue
-Poison message — a message that makes the consumer fail every time, so it is retried forever unless removed
-Consumer group — a set of workers that share a topic, so each message goes to only one worker in the group
-Consumer offset — the position a consumer has read up to in a log, so it can continue from there after a crash
-Log compaction — when a log keeps only the latest message for each key, so it stays small
-Pub/sub — when senders publish to a topic without knowing who listens, and every subscriber gets a copy
-Fire-and-forget — sending a message without waiting for a reply, so you never learn if it arrived
-Change data capture — reading the change log of a database to send each change to other systems
-Transactional outbox — you save the event in the same transaction as the data, then send it, so none are lost
-Dual write — when code writes to two systems, like a database and a queue, and one write fails
-Watermark — a marker that says no older events should still come, so a stream job can close a time window
-Backpressure — when a slow consumer makes producers slow down, instead of letting queues grow without limit
-Exponential backoff — waiting longer after each failed try, like 1s, 2s, 4s, so a busy service can recover
-Jitter — a random extra delay added to retries, so many clients do not all retry at the same moment
-Retry storm — when many clients retry at once and the extra load keeps a failing service down
+Linearizability — every read sees the latest write
+Eventual consistency — copies agree in the end
+Causal consistency — causes seen before effects
+Read-your-writes — you always see your own changes
+Monotonic reads — data never goes back in time
+Monotonic writes — a client's writes stay in order
+Sequential consistency — all nodes see one order
+Strict serializability — serial, matches real time
+Bounded staleness — reads lag at most a set limit
+CAP theorem — in a split: correct or available
+PACELC — even with no split: fast or consistent
+Network partition — servers can't reach each other
+Split brain — two nodes both think they are leader
+Partial failure — some parts fail while others run
+Consensus — nodes agree on a value despite crashes
+Raft — consensus with a leader that copies a log
+Paxos — classic consensus, proven but hard
+Leader election — nodes pick one node to lead
+Quorum — min nodes, often a majority, to agree
+R + W > N — quorums overlap: reads see latest
+Epoch — leader term number to ignore old leaders
+Fencing token — number that blocks old lock owners
+Lease — a lock that ends by itself after a time
+Distributed lock — a lock shared by many machines
+Byzantine fault — a node sends wrong or false data
+Fail-stop — a failed node just stops, cleanly
+State machine replication — same log = same state
+Total order broadcast — same messages, same order
+Follower — a node that copies the leader's writes
+Multi-leader replication — many nodes take writes
+Leaderless replication — writes go to many nodes
+Chain replication — writes at head, reads at tail
+Synchronous replication — write waits for replicas
+Asynchronous replication — replicas catch up later
+Replication lag — how far replicas trail behind
+Failover — a replica takes over if the leader dies
+Geo-replication — copying data to other regions
+Read repair — a read finds an old copy, fixes it
+Anti-entropy — background job that syncs replicas
+Merkle tree — hash tree that finds differing data
+Hinted handoff — save writes for a down node
+Sloppy quorum — writes go to any healthy nodes
+Tunable consistency — each query sets the quorum
+Last-write-wins — newest write wins; others vanish
+CRDT — data that copies can merge with no conflict
+Tombstone — a "deleted" marker so data stays gone
+Vector clock — a counter per node to order events
+Lamport timestamp — a counter: cause before effect
+Hybrid logical clock — real time plus a counter
+Clock skew — server clocks disagree
+TrueTime — Spanner's clock with known error bounds
+Gossip protocol — nodes pass news to random peers
+Heartbeat — a regular "I am alive" message
+Failure detector — guesses which nodes are dead
+Gray failure — half broken, but health checks pass
+Partitioning — split data across machines by key
+Consistent hashing — adding a node moves few keys
+Virtual nodes — each server owns many ring slices
+Rendezvous hashing — key goes to top-scoring node
+Range partitioning — split data by key ranges
+Hot partition — one shard gets most of the traffic
+Rebalancing — moving data to keep node load even
+Scatter-gather — ask all shards, merge answers
+Cross-shard transaction — spans multiple shards
+Two-phase commit — prepare, then all commit/abort
+Saga — local steps, each with an undo step
+Compensating transaction — undo a committed step
+Idempotency — doing it twice = doing it once
+Idempotency key — request ID so retries run once
+Idempotent consumer — ignores repeat messages
+At-most-once delivery — may be lost, never twice
+At-least-once delivery — never lost, maybe twice
+Exactly-once semantics — the effect happens once
+Out-of-order delivery — messages arrive mixed up
+Ordering key — keeps related messages in order
+Ack — consumer confirms a message is done
+Visibility timeout — time a queue hides taken work
+Dead letter queue — where failing messages end up
+Poison message — a message that fails every time
+Consumer group — workers that split one topic
+Consumer offset — how far a consumer has read
+Log compaction — keep the latest message per key
+Pub/sub — every subscriber gets each message
+Fire-and-forget — send without waiting for a reply
+Change data capture — stream DB changes to others
+Outbox pattern — store event with data, send later
+Dual write — writing to two systems; one may fail
+Watermark — marker that no older events will come
+Backpressure — slow consumer slows the producer
+Exponential backoff — retry after 1s, 2s, 4s
+Jitter — random delay so retries don't all collide
+Retry storm — mass retries keep a service down
+Thundering herd — many clients rush in at once
+Hedged request — resend if the first reply is slow
