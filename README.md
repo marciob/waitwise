@@ -10,6 +10,8 @@ When you run the setup, your own Claude asks what you want to see. You can give 
 ✻ Owning beats owing…                 (affirmations)
 ✻ Rain falls. The build waits…        (Zen)
 ✻ madrugar — to get up early…         (Spanish flashcards)
+✻ Idempotent — you can run it twice and get the same result, so a retried payment charges only once…
+                                      (expert vocabulary)
 ```
 
 ## Requirements
@@ -42,6 +44,7 @@ The new lines show in the spinner of your next message. You do not have to resta
 |---|---|
 | `/waitwise:setup` | Claude asks which use case you want and installs it. |
 | `/waitwise:setup <preset-id>` | Installs that preset immediately. |
+| `/waitwise:setup <id>,<id>` | Installs several presets as one list. |
 | `/waitwise:setup status` | Shows what is installed now. |
 | `/waitwise:setup restore` | Puts back the spinner that you had before waitwise. |
 
@@ -54,6 +57,25 @@ The new lines show in the spinner of your next message. You do not have to resta
 | `positive-affirmations` | 2,000 affirmations. Most are about prosperity, money and career. |
 | `stoic-wisdom` | 600 short lines of Stoic wisdom. 80 of them are paraphrases of Seneca, Marcus Aurelius, Epictetus, Musonius Rufus and Zeno. |
 | `zen-monk` | 500 calm, short lines in the voice of a Zen monk. |
+
+### Expert vocabulary
+
+Each line names an expert term and explains it in a plain sentence. When you know the word, you can ask an AI agent for the thing it names. The setup asks for one or more areas: Product and UX, Systems, or Code.
+
+| ID | Area |
+|---|---|
+| `vocab-game-feel` | Game feel: timing, input, animation, juice |
+| `vocab-ux` | UX and interface design, usability, accessibility |
+| `vocab-product` | Releases, feature flags, incidents, reliability |
+| `vocab-performance` | Latency, throughput, caching, profiling |
+| `vocab-distributed` | Consistency, consensus, replication, messaging |
+| `vocab-concurrency` | Threads, locks, async code, safety and liveness |
+| `vocab-database` | Data modeling, indexes, transactions, migrations |
+| `vocab-architecture` | Software design, APIs, modularity, refactoring |
+| `vocab-testing` | Testing, verification, debugging, code quality |
+| `vocab-security` | Auth, secrets, crypto basics, threat modeling |
+
+Each area has 92 to 101 terms, 977 in all. No term is in two areas.
 
 ### Learn a language
 
@@ -89,12 +111,12 @@ If you uninstall the plugin first, your list stays in `settings.json`. To remove
 ## Add a preset
 
 1. Make a folder `plugins/waitwise/presets/<id>/`.
-2. Put one line per verb in `lines.txt`. Keep each line at 60 characters or fewer. Do not put punctuation at the end, because Claude Code adds "…".
+2. Put one line per verb in `lines.txt`. Keep each line at 110 characters or fewer. A longer line does not fit on one row of a 120-column terminal, and Claude Code wraps it. Do not put punctuation at the end, because Claude Code adds "…".
 3. Add `preset.json`:
    ```json
    { "name": "Display name", "description": "One sentence.", "language": "en", "group": "Mindset" }
    ```
-   The setup groups the presets by `group`.
+   The setup groups the presets by `group`. Add `"subgroup"` to let the user select several presets of a large group at once.
 4. Run `claude plugin validate .` from the repository root.
 
 ## License

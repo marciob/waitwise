@@ -3,7 +3,7 @@
 
 Commands:
   list                      Show the bundled presets as JSON.
-  apply --preset ID         Install a bundled preset.
+  apply --preset ID[,ID...] Install one bundled preset, or several merged into one list.
   apply --file PATH         Install a custom list (one line per verb).
   status                    Show what is installed now.
   restore                   Put back the spinnerVerbs value from before waitwise.
@@ -23,7 +23,7 @@ from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
 PRESETS_DIR = PLUGIN_ROOT / "presets"
-MAX_LEN = 60
+MAX_LEN = 110
 
 
 def config_dir():
@@ -95,17 +95,19 @@ def cmd_apply(args):
     if bool(args.preset) == bool(args.file):
         fail("use exactly one of --preset or --file.")
     if args.preset:
-        lines_file = PRESETS_DIR / args.preset / "lines.txt"
-        if not lines_file.exists():
-            ids = ", ".join(p["id"] for p in presets())
-            fail(f"unknown preset '{args.preset}'. Presets: {ids}")
-        source = f"preset:{args.preset}"
+        ids = [i.strip() for i in args.preset.split(",") if i.strip()]
+        lines_files = [PRESETS_DIR / i / "lines.txt" for i in ids]
+        for i, f in zip(ids, lines_files):
+            if not f.exists():
+                known = ", ".join(p["id"] for p in presets())
+                fail(f"unknown preset '{i}'. Presets: {known}")
+        source = f"preset:{','.join(ids)}"
     else:
-        lines_file = Path(args.file).expanduser()
-        if not lines_file.exists():
-            fail(f"{lines_file} does not exist.")
-        source = f"file:{lines_file.resolve()}"
-    lines = load_lines(lines_file)
+        lines_files = [Path(args.file).expanduser()]
+        if not lines_files[0].exists():
+            fail(f"{lines_files[0]} does not exist.")
+        source = f"file:{lines_files[0].resolve()}"
+    lines = list(dict.fromkeys(l for f in lines_files for l in load_lines(f)))
     too_long = [l for l in lines if len(l) > MAX_LEN]
 
     settings = read_json(settings_path(), {})
@@ -123,7 +125,7 @@ def cmd_apply(args):
 
     print(f"Installed {len(lines)} lines from {source} (mode: {args.mode}) into {settings_path()}")
     if too_long:
-        print(f"warning: {len(too_long)} lines are over {MAX_LEN} characters and may be cut off on narrow terminals.")
+        print(f"warning: {len(too_long)} lines are over {MAX_LEN} characters and do not fit on one row of a 120-column terminal.")
 
 
 def cmd_status(_):
