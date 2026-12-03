@@ -81,6 +81,8 @@ Each line names an expert term and explains it in a few plain words. When you kn
 
 Each area has 92 to 101 terms, 973 in all. No term is in two areas. Each line has 50 characters or fewer, so it stays on one row of an 80-column terminal.
 
+An acronym shows its full name in parentheses when the line can hold it, for example `PII (personally identifiable info) — name, email`. When the full name is too long for 50 characters, the line keeps only the acronym (for example `CQRS`, `CORS`, `WCAG`).
+
 ### Learn a language
 
 Each line shows a word or phrase and its English meaning.

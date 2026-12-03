@@ -25,8 +25,8 @@ Cache hit ratio — share of reads served by cache
 Cache stampede — many rebuild one expired entry
 Cache invalidation — clear cache when data changes
 Cache warming — fill cache before traffic arrives
-TTL — time to live: how long a cache item is valid
-LRU — least recently used: drop the longest-unused
+TTL (time to live) — how long a cache item lives
+LRU (least recently used) — drop the oldest use
 Eviction — a full cache removes items to make room
 Write-through cache — writes cache and DB together
 Write-back cache — delays writes; crash loses them
@@ -34,12 +34,12 @@ Cache-aside — app reads DB on a miss, then caches
 Stale-while-revalidate — serve old, update quietly
 Memoization — save results per input to reuse them
 Negative caching — cache "not found" answers too
-CDN — content delivery network: servers near users
+CDN (content delivery network) — servers near you
 Edge caching — store replies on servers near users
 Cache key — the name a cached item is stored under
 Hot key — a key so busy it overloads one node
 Memory leak — memory never freed, so usage grows
-GC pause — runtime halts code to free memory
+GC (garbage collection) pause — halt to free RAM
 Allocation rate — how fast code makes new objects
 Object pooling — reuse objects instead of new ones
 Heap snapshot — a picture of all objects in memory
@@ -47,7 +47,7 @@ Retained size — memory freed if this object goes
 Memory fragmentation — free memory in small gaps
 Working set — memory in use now; must fit in RAM
 Swapping — RAM full, so OS moves memory to disk
-OOM killer — Linux kills a process when out of RAM
+OOM (out of memory) killer — Linux kills a process
 Cache locality — related data kept close in memory
 Cache miss — data not in cache, so a slower fetch
 Branch misprediction — CPU guesses an if wrong
@@ -56,7 +56,7 @@ Vectorization — loop made to use SIMD instructions
 CPU-bound — limited by CPU, not disk or network
 I/O-bound — limited by disk or network, not CPU
 Inlining — function body copied where it's called
-JIT compilation — code compiled while it runs
+JIT (just-in-time) compilation — built as it runs
 Big O — how running time grows with input size
 Amortized cost — average cost over many operations
 Zero-copy — data moves with no extra copies

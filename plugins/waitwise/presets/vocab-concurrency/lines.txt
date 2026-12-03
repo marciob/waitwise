@@ -39,7 +39,7 @@ Priority inheritance — holder gets waiter priority
 Double-checked locking — check, lock, recheck
 Check-then-act — state changes after the check
 Read-modify-write — read, change, write back
-TOCTOU — it changed between check and use
+TOCTOU (time of check to time of use) — a race
 Thread confinement — data in one thread: no lock
 Thread-local storage — each thread's own copy
 Copy-on-write — write to a copy, then swap it in

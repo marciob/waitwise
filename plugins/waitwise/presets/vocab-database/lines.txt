@@ -1,7 +1,7 @@
 Normalization — store each fact in one place only
 Denormalization — copied data so reads skip joins
 Third normal form — no column depends on a non-key
-ER diagram — a drawing of tables and their links
+ER (entity-relationship) diagram — tables, links
 Primary key — the unique ID of each row
 Surrogate key — an ID with no real-world meaning
 Natural key — a key from real data, like a tax ID
@@ -19,7 +19,7 @@ Cascade delete — delete a parent, its children go
 Soft delete — mark a row deleted, not remove it
 Junction table — links two tables many-to-many
 Lookup table — a small table of allowed values
-EAV — fields as name-value rows, flexible but slow
+EAV (entity-attribute-value) — flexible but slow
 Star schema — a central fact table + detail tables
 Fact table — a big table of events, like sales
 Temporal table — keeps every past version of rows
@@ -27,7 +27,7 @@ Sequence — an ID counter; rollbacks leave gaps
 UUIDv7 — a UUID that starts with time, so it sorts
 NUMERIC — exact decimals, safe for money
 Timestamptz — an exact moment, valid in any zone
-JSONB — JSON stored in binary, so you can index it
+JSONB (binary JSON) — JSON you can index
 Collation — the rules to sort and compare text
 Index — a sorted copy of columns to find rows fast
 B-tree — sorted default index; good for ranges
@@ -36,7 +36,7 @@ Covering index — holds all columns a query needs
 Partial index — an index on only some rows
 Expression index — an index on a computed value
 Hash index — fast for exact matches, no ranges
-GIN index — indexes items in arrays, JSON, text
+GIN (generalized inverted index) — arrays, JSON
 Trigram index — makes LIKE '%word%' fast
 Vector index — finds the nearest embeddings fast
 Full-text search — finds word forms, ranks results
@@ -56,9 +56,9 @@ Merge join — zips two inputs sorted on the key
 Cartesian product — each row paired with each row
 Anti-join — rows with no match, like NOT EXISTS
 N+1 query — 1 query for a list, then 1 per item
-ORM — maps tables to objects in code
+ORM (object-relational mapping) — tables in code
 Window function — computes across rows, keeps them
-CTE — a named subquery written with WITH
+CTE (common table expression) — a WITH subquery
 Recursive CTE — calls itself to walk a tree
 Correlated subquery — a subquery run per outer row
 LATERAL join — right side uses left side's columns
@@ -90,7 +90,7 @@ Write-ahead log — log changes first, crash-safe
 Vacuum — Postgres cleanup of dead row versions
 Table bloat — dead space that makes a table big
 Buffer pool — memory that caches recent pages
-LSM tree — writes in memory, merged to files later
+LSM (log-structured merge) tree — RAM, then files
 Columnar storage — data stored by column, not row
 Schema migration — a versioned change to tables
 Expand and contract — add new, migrate, drop old

@@ -8,18 +8,18 @@ Authentication — checking who you are
 Authorization — deciding what you may do
 IDOR — change an ID in the URL, see others' data
 Broken access control — server skips access checks
-CSRF — other site sends requests with your cookies
-XSS — attacker text runs as script in your browser
+CSRF (cross-site request forgery) — cookie misuse
+XSS (cross-site scripting) — input runs as script
 SQL injection — user input rewrites your SQL query
 Parameterized query — input sent apart from SQL
-SSRF — your server fetches URLs an attacker picks
+SSRF (server-side request forgery) — bad URL fetch
 Command injection — user input runs in a shell
 Path traversal — "../" escapes the allowed folder
 Output encoding — escape data so it shows as text
 Input validation — reject input with a bad format
 Allowlist — allow what is listed, block the rest
 Mass assignment — user sets fields like isAdmin
-XXE — XML file makes parser read files or URLs
+XXE (XML external entity) — XML reads your files
 Open redirect — ?next= sends users to a bad site
 Clickjacking — a hidden frame steals user clicks
 Content Security Policy — says which scripts run
@@ -32,7 +32,7 @@ Session rotation — new session ID at each login
 Credential stuffing — reuse of leaked passwords
 Brute force — trying passwords until one works
 Account enumeration — errors reveal real accounts
-MFA — a second proof besides the password
+MFA (multi-factor authentication) — a 2nd proof
 Passkey — login with a key pair on your device
 Phishing-resistant — login fake sites cannot steal
 OAuth — app acts for you without your password
@@ -40,10 +40,10 @@ OpenID Connect — OAuth that also tells who you are
 PKCE — one-time secret so stolen OAuth codes fail
 Scope — what an access token is allowed to do
 Refresh token rotation — new token on each refresh
-JWT — a signed token that carries user claims
+JWT (JSON Web Token) — a signed token of claims
 Algorithm confusion — trusting the JWT's alg field
 Token revocation — ending a token before expiry
-RBAC — access by role, like admin or editor
+RBAC (role-based access control) — admin, editor
 ABAC — access by attributes, like owner or team
 Tenant isolation — no customer sees another's data
 Privilege escalation — gaining rights not granted
@@ -68,17 +68,17 @@ Timing attack — finding secrets by response time
 CSPRNG — secure random, unlike Math.random
 Don't roll your own crypto — use tested libraries
 Envelope encryption — a master key wraps data keys
-KMS — a service that holds master keys for you
+KMS (key management service) — holds master keys
 Encryption at rest — data on disk is encrypted
-TLS — encrypts traffic: the S in HTTPS
-HSTS — header: browsers must always use HTTPS
+TLS (Transport Layer Security) — the S in HTTPS
+HSTS (HTTP Strict Transport Security) — HTTPS only
 mTLS — client and server both show certificates
 Certificate pinning — app trusts only a known cert
 Replay attack — resending a captured valid request
 Supply chain attack — attack via your dependencies
 Typosquatting — "reqeusts" posing as "requests"
 Lockfile — pins exact dependency versions
-SBOM — a list of every component in your software
+SBOM (software bill of materials) — list of parts
 CVE — a public ID for a known vulnerability
 SAST — reads source code to find security bugs
 DAST — attacks the running app to find bugs
@@ -90,9 +90,9 @@ Audit log — an uneditable record of who did what
 Prompt injection — AI follows orders found in data
 Zero trust — check every request, even inside
 Data minimization — collect only data you need
-PII — data that can identify a person
+PII (personally identifiable info) — name, email
 Default credentials — admin/admin left unchanged
 Zero-day — a flaw attacked before a fix exists
 Pentest — an approved attack to find weak spots
-WAF — a filter that blocks bad HTTP requests
+WAF (web application firewall) — blocks bad HTTP
 Bug bounty — pay people who report security bugs

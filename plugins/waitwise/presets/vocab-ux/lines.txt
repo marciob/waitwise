@@ -71,7 +71,7 @@ Heuristic evaluation — experts judge UI by rules
 Cognitive walkthrough — step through as a new user
 Severity rating — scores how badly a problem hurts
 Task success rate — % of users who finish the task
-SUS — a 10-question usability survey, scored 0-100
+SUS (System Usability Scale) — 10 questions, 0-100
 Persona — a research-based typical user profile
 User journey map — steps, feelings, pain points
 Contextual inquiry — observe users where they work
