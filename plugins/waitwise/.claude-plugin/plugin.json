@@ -1,7 +1,7 @@
 {
   "name": "waitwise",
   "description": "Replace Claude Code's spinner with anything useful. Pick a preset, or let your AI write a list for you.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "author": {
     "name": "marciob",
     "url": "https://github.com/marciob"

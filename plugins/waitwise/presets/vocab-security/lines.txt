@@ -1,99 +1,98 @@
-Least privilege — you give each user, service, or token only the access it needs, so a leak does less harm
-Confused deputy — when a trusted service is tricked into using its own power for a caller who lacks that power
-Threat model — a list of who might attack, what they want, and how, so you know what to defend first
-Attack surface — every place an attacker can send input or reach the system: endpoints, files, ports, forms
-Defense in depth — you use several layers of protection, so one failed check does not open the whole system
-Trust boundary — the line where data moves from a less trusted part to a more trusted one and must be checked
-Authentication — how a system checks who you are, for example with a password, a passkey, or a signed token
-Authorization — how a system decides what you may do after it knows who you are
-IDOR — when changing an ID in a URL, like /invoice/124, shows another user's data because no owner check runs
-Broken access control — when the server does not check permissions, so users can do what the UI only hides
-CSRF — when another site makes your browser send a request with your cookies, like a hidden money transfer
-XSS — when text from an attacker runs as script in another user's browser, so it can steal their session
-SQL injection — when user input becomes part of a SQL query, so "' OR 1=1" can read or delete data
-Parameterized query — the SQL and the input are sent apart, so the input can never change what the query does
-SSRF — when your server fetches any URL it is given, so attackers reach internal services through it
-Command injection — when user input reaches a shell command, so "; rm -rf /" runs on your server
-Path traversal — when a file name like "../../etc/passwd" lets a user read files outside the allowed folder
-Output encoding — you escape data for the place it goes (HTML, URL, JS), so it shows as text, not as code
-Input validation — you reject input that does not match the expected type, length, or format before you use it
-Allowlist — a list of what is allowed, where all else is blocked; safer than a list of what is blocked
-Mass assignment — when an API copies all request fields into a record, so a user can send "isAdmin": true
-Insecure deserialization — when loading untrusted serialized data can create objects that run attacker code
-XXE — when an XML parser loads external entities, so a crafted file can read server files or call URLs
-Open redirect — when a link like ?next=evil.com sends users from your trusted site to an attacker's page
-Clickjacking — when another site hides your page in a frame, so users click your buttons without knowing
-Content Security Policy — a header that tells the browser which scripts may run, so injected code does not run
-CORS — the rules for which other sites may read your API responses; a careless setting can expose user data
-Same-origin policy — the browser rule that a page from one site cannot read data from another site
-SameSite cookie — a cookie setting that stops the browser from sending it on requests started by other sites
-HttpOnly cookie — a cookie that page scripts cannot read, so an XSS bug cannot steal the session in it
-Session fixation — when an attacker sets your session ID before you log in, then uses it after you log in
-Session rotation — you issue a new session ID at login, so a session ID known before login stops working
-Credential stuffing — when attackers try email and password pairs leaked from other sites on your login page
-Brute force — when an attacker tries many passwords or codes until one works; limits and lockouts slow it
-Account enumeration — when a different error for "no such user" tells attackers which emails have accounts
-MFA — you need a second proof, like a code or a security key, so a leaked password alone is not enough
-Passkey — a login with a key pair kept on your device instead of a password, which fake sites cannot capture
-Phishing-resistant — a login a fake site cannot steal, because the key answers only to the real domain
-OAuth — a way to let an app act for you at another service without giving the app your password
-OpenID Connect — a layer on top of OAuth that tells the app who the user is, with a signed ID token
-PKCE — an extra one-time secret in the OAuth flow, so a stolen authorization code cannot be traded for a token
-Scope — the list of permissions an access token carries, like "read:email", so it cannot do more than that
-Refresh token rotation — each refresh gives a new refresh token and kills the old one, so reuse shows theft
-JWT — a signed token that carries claims like a user ID; the server must check its signature and expiry
-Algorithm confusion — when a JWT library trusts the token's "alg" field, so "none" or a wrong key type passes
-Token revocation — how you make a token stop working before it expires, for example after a logout or a leak
-RBAC — access control by role, like admin or editor, where each role has a fixed set of permissions
-ABAC — access control by attributes, like "owner of this record and on the same team", checked per request
-Tenant isolation — you make sure one customer can never see another customer's data in a shared system
-Privilege escalation — when a user gets more power than given, like a normal user who becomes an admin
-Fail closed — when a security check breaks, the system denies access instead of letting the request through
-Secure by default — the first setup is the safe one, so users must choose to turn protections off
-Secret sprawl — when keys and passwords are copied into many places: code, chat, CI logs, and laptops
-Secrets manager — a service that stores keys and passwords, controls who reads them, and logs each read
-Secret rotation — you replace a key or password on a schedule or after a leak, so old copies stop working
-Hardcoded secret — a password or API key written in the source code, so anyone with the repo can use it
-Secret scanning — a tool that searches code and commits for keys, so a pushed secret is found and revoked
-Hashing — a one-way function that turns data into a fixed-size value; you cannot get the input back from it
-Password hashing — you store a slow, salted hash like Argon2 or bcrypt, never the password itself
-Salt — random data added to each password before hashing, so two equal passwords get different hashes
-Pepper — a secret added to every password before hashing and kept outside the database
-Key derivation function — a function that turns a password into a key, slow on purpose to stop guessing
-Symmetric encryption — one shared key both locks and unlocks the data, like AES
-Public-key cryptography — a key pair: anyone can use the public key, only the owner holds the private key
-Digital signature — proof, made with a private key, that a message came from its owner and was not changed
-HMAC — a checksum made with a shared secret key, so a receiver can tell a webhook really came from the sender
-Authenticated encryption — encryption that also detects changes, like AES-GCM, so edited data fails to decrypt
-Nonce — a number used only once; reusing one with the same key can break encryption like AES-GCM
-Constant-time comparison — you compare secrets in a way that takes the same time, so timing leaks nothing
-Timing attack — when an attacker learns a secret by measuring how long the system takes to answer
-CSPRNG — a random generator safe for secrets; Math.random is not, so tokens made with it can be guessed
-Don't roll your own crypto — you use tested libraries, because homemade encryption almost always has holes
-Envelope encryption — you encrypt data with a data key, then encrypt that key with a master key in a KMS
-KMS — a key management service that keeps master keys inside it and encrypts or decrypts for you
-Encryption at rest — data is encrypted on disk, so a stolen drive or backup cannot be read
-TLS — the protocol that encrypts traffic between client and server: the S in HTTPS
-HSTS — a header that tells browsers to always use HTTPS for your site, so no one can downgrade them to HTTP
-mTLS — both client and server show certificates, so each service proves who it is to the other
-Certificate pinning — the app accepts only a known certificate or key, so a fake but trusted one fails
-Replay attack — when a valid captured request is sent again, so signed requests also need a timestamp or nonce
-Supply chain attack — when attackers break into a library, tool, or build step you trust, to reach your users
-Dependency confusion — when a public package with the same name as your private one gets installed instead
-Typosquatting — when a harmful package has a name close to a popular one, like "reqeusts" for "requests"
-Lockfile — a file that pins the exact version and hash of each dependency, so builds do not pull new code
-SBOM — a list of every component and version in your software, so you can find what a new CVE affects
-CVE — a public ID for a known vulnerability, like CVE-2021-44228 for Log4Shell
-Software composition analysis — a scan of your dependencies for known vulnerabilities and license problems
-SAST — a tool that reads source code to find security bugs before the code runs
-DAST — a tool that attacks the running app from outside, like a real attacker, to find security bugs
-Code signing — you sign what you ship, so users can check it came from you and was not changed
-SLSA — a framework of levels for build integrity, so you can prove which source and build made an artifact
-Reproducible build — the same source always gives the same bytes, so anyone can check a binary was not changed
-Sandboxing — you run untrusted code with limited access to files, network, and system, so damage stays inside
-Audit log — a record of who did what and when that no one can edit, so you can investigate an incident
-Prompt injection — when text an AI agent reads, like a web page, contains orders that the agent then follows
-Zero trust — you check identity and permission on every request, even requests from inside your own network
-Data minimization — you collect and keep only the personal data you need, so a breach exposes less
-PII — personal data that can identify a person, like name, email, or ID number, which needs extra care
-Default credentials — factory logins like admin/admin left unchanged, which attackers try first
+Least privilege — only the access a task needs
+Confused deputy — trusted app tricked into misuse
+Threat model — who may attack, how, and why
+Attack surface — every place an attacker can reach
+Defense in depth — layers so one gap is not fatal
+Trust boundary — where less-trusted data enters
+Authentication — checking who you are
+Authorization — deciding what you may do
+IDOR — change an ID in the URL, see others' data
+Broken access control — server skips access checks
+CSRF — other site sends requests with your cookies
+XSS — attacker text runs as script in your browser
+SQL injection — user input rewrites your SQL query
+Parameterized query — input sent apart from SQL
+SSRF — your server fetches URLs an attacker picks
+Command injection — user input runs in a shell
+Path traversal — "../" escapes the allowed folder
+Output encoding — escape data so it shows as text
+Input validation — reject input with a bad format
+Allowlist — allow what is listed, block the rest
+Mass assignment — user sets fields like isAdmin
+XXE — XML file makes parser read files or URLs
+Open redirect — ?next= sends users to a bad site
+Clickjacking — a hidden frame steals user clicks
+Content Security Policy — says which scripts run
+CORS — which other sites may read your API replies
+Same-origin policy — no reading other sites' data
+SameSite cookie — kept off other sites' requests
+HttpOnly cookie — page scripts cannot read it
+Session fixation — attacker picks your session ID
+Session rotation — new session ID at each login
+Credential stuffing — reuse of leaked passwords
+Brute force — trying passwords until one works
+Account enumeration — errors reveal real accounts
+MFA — a second proof besides the password
+Passkey — login with a key pair on your device
+Phishing-resistant — login fake sites cannot steal
+OAuth — app acts for you without your password
+OpenID Connect — OAuth that also tells who you are
+PKCE — one-time secret so stolen OAuth codes fail
+Scope — what an access token is allowed to do
+Refresh token rotation — new token on each refresh
+JWT — a signed token that carries user claims
+Algorithm confusion — trusting the JWT's alg field
+Token revocation — ending a token before expiry
+RBAC — access by role, like admin or editor
+ABAC — access by attributes, like owner or team
+Tenant isolation — no customer sees another's data
+Privilege escalation — gaining rights not granted
+Fail closed — if a check breaks, deny access
+Secure by default — default settings are safe
+Secret sprawl — keys copied to code, chat, logs
+Secrets manager — a service that guards keys
+Secret rotation — replace keys so old copies fail
+Hardcoded secret — a key written in source code
+Secret scanning — a tool that finds keys in code
+Hashing — one-way: you can't get the input back
+Password hashing — store a slow, salted hash only
+Salt — random value per password, so hashes differ
+Pepper — a hash secret kept outside the database
+Symmetric encryption — one key locks and unlocks
+Digital signature — proves who sent it, unchanged
+HMAC — a keyed checksum that proves the sender
+Authenticated encryption — also detects changes
+Nonce — a number used once; reuse can break crypto
+Constant-time comparison — same time for any input
+Timing attack — finding secrets by response time
+CSPRNG — secure random, unlike Math.random
+Don't roll your own crypto — use tested libraries
+Envelope encryption — a master key wraps data keys
+KMS — a service that holds master keys for you
+Encryption at rest — data on disk is encrypted
+TLS — encrypts traffic: the S in HTTPS
+HSTS — header: browsers must always use HTTPS
+mTLS — client and server both show certificates
+Certificate pinning — app trusts only a known cert
+Replay attack — resending a captured valid request
+Supply chain attack — attack via your dependencies
+Typosquatting — "reqeusts" posing as "requests"
+Lockfile — pins exact dependency versions
+SBOM — a list of every component in your software
+CVE — a public ID for a known vulnerability
+SAST — reads source code to find security bugs
+DAST — attacks the running app to find bugs
+Code signing — proves a release came from you
+SLSA — levels that prove how an artifact was built
+Reproducible build — same source, same bytes
+Sandboxing — run untrusted code with few rights
+Audit log — an uneditable record of who did what
+Prompt injection — AI follows orders found in data
+Zero trust — check every request, even inside
+Data minimization — collect only data you need
+PII — data that can identify a person
+Default credentials — admin/admin left unchanged
+Zero-day — a flaw attacked before a fix exists
+Pentest — an approved attack to find weak spots
+WAF — a filter that blocks bad HTTP requests
+Bug bounty — pay people who report security bugs

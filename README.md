@@ -7,11 +7,10 @@ While Claude Code works, its spinner shows a random word such as "Pondering…".
 When you run the setup, your own Claude asks what you want to see. You can give any theme, and Claude writes the list for you. Or you can start from a preset. Some examples:
 
 ```
-✻ Owning beats owing…                 (affirmations)
-✻ Rain falls. The build waits…        (Zen)
-✻ madrugar — to get up early…         (Spanish flashcards)
-✻ Idempotent — you can run it twice and get the same result, so a retried payment charges only once…
-                                      (expert vocabulary)
+✻ Owning beats owing…                            (affirmations)
+✻ Rain falls. The build waits…                   (Zen)
+✻ madrugar — to get up early…                    (Spanish flashcards)
+✻ Idempotency — doing it twice = doing it once…  (expert vocabulary)
 ```
 
 ## Requirements
@@ -60,7 +59,7 @@ The new lines show in the spinner of your next message. You do not have to resta
 
 ### Expert vocabulary
 
-Each line names an expert term and explains it in a plain sentence. When you know the word, you can ask an AI agent for the thing it names. The setup asks for one or more areas: Product and UX, Systems, or Code.
+Each line names an expert term and explains it in a few plain words. When you know the word, you can ask an AI agent for the thing it names. The setup asks for one or more areas: Product and UX, Systems, or Code.
 
 | ID | Area |
 |---|---|
@@ -75,7 +74,7 @@ Each line names an expert term and explains it in a plain sentence. When you kno
 | `vocab-testing` | Testing, verification, debugging, code quality |
 | `vocab-security` | Auth, secrets, crypto basics, threat modeling |
 
-Each area has 92 to 101 terms, 977 in all. No term is in two areas.
+Each area has 92 to 101 terms, 973 in all. No term is in two areas. Each line has 50 characters or fewer, so it stays on one row of an 80-column terminal.
 
 ### Learn a language
 
@@ -123,7 +122,7 @@ If you uninstall the plugin first, your list stays in `settings.json`. To remove
 ## Add a preset
 
 1. Make a folder `plugins/waitwise/presets/<id>/`.
-2. Put one line per verb in `lines.txt`. Keep each line at 110 characters or fewer. A longer line does not fit on one row of a 120-column terminal, and Claude Code wraps it. Do not put punctuation at the end, because Claude Code adds "…".
+2. Put one line per verb in `lines.txt`. Keep each line at 50 characters or fewer. Claude Code adds a counter such as "(1m 05s · ↓ 1.2k tokens)" after the line. A longer line wraps on an 80-column terminal, and the text jumps while the counter grows. The script refuses longer lines. Do not put punctuation at the end, because Claude Code adds "…".
 3. Add `preset.json`:
    ```json
    { "name": "Display name", "description": "One sentence.", "language": "en", "group": "Mindset" }

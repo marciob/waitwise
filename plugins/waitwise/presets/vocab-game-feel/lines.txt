@@ -1,101 +1,101 @@
-Coyote time — when a game still lets you jump for a moment after you run off the edge of a platform
-Input buffering — when a button press made a few frames too early is kept and runs as soon as it can
-Hitstop — when the game freezes for a few frames on impact, so a hit feels heavy and easy to see
-Screen shake — when the camera shakes on a big event, like an explosion, to make it feel strong
-Trauma-based shake — when hits add to a trauma value that drives the shake and fades, so shakes add up well
-Juice — small extra feedback like sound, particles and shake that makes each action feel good
-Game feel — how it feels to control a game: response time, movement, and the feedback for each action
-Squash and stretch — when a shape flattens on impact and gets longer in fast motion, so it looks alive
-Anticipation — a short wind-up before an action, like a crouch before a jump, that tells what comes next
-Follow-through — motion that goes on after the main action stops, like hair that swings after a turn
-Secondary motion — small parts that move as a result of the main motion, like a cape or a tail
-Easing — how speed changes at the start and end of a motion, so it does not start and stop at once
-Tweening — when the game computes the frames between two key poses or values for a smooth change
-Smear frame — a stretched, blurred drawing for one frame that shows very fast motion
-Variable jump height — when a short tap makes a small jump and a long hold makes a high jump
-Apex hang time — when gravity gets weaker at the top of a jump, so the player has more time to aim
-Fast fall — when gravity gets stronger as the character falls, so jumps feel snappy and not floaty
-Air control — how much the player can change direction while in the air
-Acceleration curve — how fast a character gets to full speed, which decides if it feels heavy or light
-Corner correction — when a jump that hits the edge of a ceiling by a few pixels slides past it
-Ledge forgiveness — when the game moves you up onto a ledge that you almost reached
-Dead zone — the small area near the center of a stick where input is ignored, so a worn stick does not drift
-Input lag — the time from a button press to the first change on screen
-Frame pacing — how even the time between frames is: 60 fps with uneven gaps still looks like stutter
-Fixed timestep — when physics updates in equal time steps, so results do not change with frame rate
-Delta time — the time since the last frame, used to move things at the same speed on fast and slow machines
-Render interpolation — when the game draws objects between two physics steps, so motion looks smooth
-Frame data — the number of frames that each part of an attack takes, which players use to plan moves
-Startup frames — the frames before an attack can hit, which decide how fast it is
-Active frames — the frames in which an attack can hit
-Recovery frames — the frames after an attack when you cannot act, which is when the enemy can punish you
-Cancel window — the frames in which you can stop one move early and start another one
-Animation canceling — when a new action cuts off the end of the current animation
-Hitbox — the invisible shape that does the damage in an attack
-Hurtbox — the invisible shape where a character can take damage
-I-frames — invincibility frames: a short time, often during a dodge roll, when nothing can hurt you
-Mercy invincibility — a short time after you take a hit when you cannot take damage again
-Hitstun — the time a character cannot act after it takes a hit
-Knockback — when a hit pushes the target back, which shows the force of the hit
-Hit flash — when a character turns white for a frame or two after a hit, so you know the hit landed
-Hit confirm — when a player sees that the first hit landed before they commit to a full combo
-Telegraph — a clear sign before an enemy attacks, like a glow or a wind-up, so the player can react
-Readability — how easily a player can see what is happening and what will happen next
-Lock delay — the short time a falling block can still move after it lands, as in Tetris
-DAS — delayed auto shift: when you hold a direction, the piece waits, then moves on its own at a fixed rate
-Bag randomizer — when all 7 pieces come in random order before any repeats, so no piece is missing for long
-Pseudo-random distribution — when the chance goes up after each miss, so luck streaks are shorter
-Pity timer — when a rare reward is certain after a number of failed tries
-Input randomness — when chance comes before the player acts, like a random map, so the player plans around it
-Output randomness — when chance decides the result after the player acts, like a missed shot at 90%
-Seeded RNG — random numbers from a start value, so the same seed gives the same level each time
-Aim assist — when the game moves your aim a little toward targets, often on controllers
-Bullet magnetism — when a shot that misses by a small amount bends to hit the target
-Hitscan — when a shot hits at once along a line, with no bullet that travels
-Client-side prediction — when your character moves at once on your screen before the server confirms it
-Rollback netcode — when the game guesses the other player's input and replays frames if the guess was wrong
-Camera lerp — when the camera moves part of the way to its target each frame, so it follows smoothly
-Camera dead zone — an area in the middle of the screen where the player can move and the camera stays still
-Camera look-ahead — when the camera moves toward where the player is going, so they see what comes next
-Camera collision — when the camera moves closer to the player so walls do not get between them
-Lock-on — when the camera and attacks stay pointed at one chosen enemy
-FOV kick — when the field of view gets wider for a moment, like on a sprint, to make speed feel greater
-Sense of speed — how fast motion feels, which comes from camera, sound and effects, not only real speed
-Bullet time — when the game slows down so the player has more time to act
-Root motion — when the animation moves the character, not code, so feet do not slide on the ground
-Foot IK — when the game bends the legs so feet stand correctly on stairs and slopes
-Blend tree — a setup that mixes animations by values like speed, so walk turns into run smoothly
-Motion matching — when the game picks the best animation clip each moment from a large set of motion data
-Procedural animation — motion that code makes while the game runs, not from drawn or captured clips
-Ragdoll — when a body becomes loose physics parts on death, so it falls in a natural way
-Animation commitment — when an action cannot be stopped once it starts, so each choice has a cost
-Tank controls — when up moves the character forward and left and right turn it, not the camera
-Haptic feedback — vibration in the controller that matches events in the game, like a hit or a heartbeat
-Pitch variation — when each repeated sound plays at a slightly different pitch, so it does not get tiresome
-Diegetic UI — information shown inside the game world, like ammo on the gun, not in an overlay
-Core loop — the main set of actions a player repeats, like fight, loot, upgrade
-Player verbs — the actions a player can do, like jump, shoot and climb, which the game is built around
-Moment-to-moment gameplay — what the player does each second, not the long-term goals
-Skill floor — how much skill a player needs to start to enjoy the game
-Skill ceiling — how far a player can still improve before there is nothing more to learn
-Risk-reward — when a choice that is more dangerous also gives a bigger reward
-Difficulty curve — how the challenge goes up over the game
-Sawtooth difficulty — when challenge rises to a peak, drops after it, then rises higher again
-Dynamic difficulty adjustment — when the game changes its difficulty to match how well the player does
-Rubber banding — when players who fall behind get help to catch up, like faster cars in last place in a race
-Snowballing — when an early lead makes it easier to win more, so the winner is known too soon
-Flow — the state when challenge fits skill so well that the player loses track of time
-Teach, test, twist — a level shows a new idea safely, tests it with danger, then changes it in a new way
-Kishōtenketsu — a four-part level plan: introduce an idea, develop it, add a twist, then end
-Signposting — clear signs in a level, like light or color, that show the player where to go
-Breadcrumbing — small rewards placed in a line that lead the player along a path
-Weenie — a large landmark you can see from far away that pulls the player toward it
-Gating — when an area stays closed until the player has an ability or item
-Critical path — the shortest route a player must take to finish a level or the game
-Sightline — what the player can see from a point, which decides what they notice and where they go
-Choke point — a narrow place in a map where players must pass, so fights happen there
-Pacing — the rhythm of high action and calm parts, so players get time to rest between fights
-Checkpoint — a point where the game saves progress, so a death does not send you far back
-Spawn protection — a short time after a player appears when they cannot be hurt
-Emergent gameplay — when simple rules combine into play the designers did not plan, like using bombs to fly
-Impact frame — one exaggerated frame at the moment of a hit, like a flash, that sells the force
+Coyote time — a late jump off a ledge still works
+Input buffering — an early press waits, then runs
+Hitstop — a short freeze on a hit, so it feels big
+Screen shake — the camera shakes on big events
+Trauma-based shake — hits stack up a fading shake
+Juice — extra sound, shake, sparks that feel good
+Game feel — how it feels to control a game
+Squash and stretch — flat on impact, long in speed
+Anticipation — a wind-up before an action
+Follow-through — motion that goes on after a stop
+Secondary motion — parts that trail, like a cape
+Easing — speed changes at a motion's start and end
+Tweening — computing the frames between two poses
+Smear frame — one stretched frame for fast motion
+Variable jump height — hold longer to jump higher
+Apex hang time — less gravity at a jump's top
+Fast fall — more gravity on the way down
+Air control — how much you can steer in midair
+Acceleration curve — how fast you reach top speed
+Corner correction — slides past a ceiling edge
+Ledge forgiveness — lifts you up when barely short
+Dead zone — stick area near center that is ignored
+Input lag — delay from button press to screen
+Frame pacing — how even the time between frames is
+Fixed timestep — physics runs in equal time steps
+Delta time — time since the last frame
+Render interpolation — draws between physics steps
+Frame data — frame counts for each part of a move
+Startup frames — frames before an attack can hit
+Active frames — frames in which an attack can hit
+Recovery frames — stuck frames after an attack
+Cancel window — when one move can cut into another
+Animation canceling — a new action cuts an old one
+Hitbox — the invisible shape that deals damage
+Hurtbox — the invisible shape that takes damage
+I-frames — a short time when nothing can hurt you
+Mercy invincibility — brief safety after a hit
+Hitstun — time you cannot act after a hit
+Knockback — a hit pushes the target back
+Hit flash — target flashes white when a hit lands
+Hit confirm — see a hit land, then do the combo
+Telegraph — a clear sign that an enemy will attack
+Readability — how easily players see what happens
+Lock delay — time a landed block can still move
+DAS — delayed auto shift: hold, wait, auto-repeat
+Bag randomizer — all 7 pieces shuffled, then again
+Pseudo-random distribution — odds rise each miss
+Pity timer — a rare drop is certain after N fails
+Input randomness — chance first, then you plan
+Output randomness — you act, then chance decides
+Seeded RNG — same seed, same random results
+Aim assist — the game nudges your aim to targets
+Bullet magnetism — near misses bend to hit
+Hitscan — a shot that hits at once, no travel time
+Rollback netcode — guess inputs, replay if wrong
+Camera lerp — moves part way to target each frame
+Camera dead zone — middle area the camera ignores
+Camera look-ahead — camera aims ahead of your path
+Camera collision — camera pulls in to avoid walls
+Lock-on — camera and attacks stay on one enemy
+FOV kick — the view widens briefly, as on a sprint
+Sense of speed — how fast motion feels to you
+Bullet time — slow motion that gives time to act
+Root motion — the animation moves the character
+Foot IK — legs bend so feet fit stairs and slopes
+Blend tree — mixes animations by values like speed
+Motion matching — picks the best clip each frame
+Procedural animation — code-made motion, not clips
+Ragdoll — a body goes limp as loose physics parts
+Animation commitment — no stopping a started move
+Tank controls — up goes forward, left/right turn
+Haptic feedback — controller buzz that fits events
+Pitch variation — repeat sounds shift pitch a bit
+Diegetic UI — info in-world, like ammo on a gun
+Core loop — the main actions you repeat
+Player verbs — what you can do, like jump or shoot
+Moment-to-moment gameplay — play second by second
+Skill floor — skill needed to start to enjoy it
+Skill ceiling — how far you can keep improving
+Risk-reward — more danger gives a bigger reward
+Difficulty curve — how challenge rises over time
+Sawtooth difficulty — climbs, dips, climbs higher
+Parry — block at the exact moment to counter
+Rubber banding — help for players who fall behind
+Snowballing — an early lead makes winning easier
+Flow — challenge fits skill, so time slips away
+Teach, test, twist — intro, test, then a new spin
+Kishōtenketsu — 4 acts: intro, develop, twist, end
+Signposting — level cues, like light, show the way
+Breadcrumbing — a trail of small rewards leads you
+Weenie — a far landmark that pulls the player in
+Gating — an area stays shut until you have an item
+Critical path — the shortest route to the end
+Sightline — what you can see from a spot
+Choke point — a narrow spot where fights happen
+Pacing — the rhythm of action and calm parts
+Checkpoint — a saved spot, so death costs less
+Spawn protection — brief safety after you spawn
+Emergent gameplay — unplanned play from the rules
+Impact frame — one bold frame that sells a hit
+Recoil — how a gun kicks after each shot

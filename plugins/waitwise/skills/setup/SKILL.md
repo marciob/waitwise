@@ -52,7 +52,7 @@ Use `--mode replace` (the default), which hides Claude Code's default verbs. Use
    - **Tone**: for example sincere, calm, energetic or dry.
    - **Language**: the language of the lines.
 2. Write 300 lines, unless the user asked for a different number. Rules for each line:
-   - 60 characters or fewer. Aim for 3 to 9 words.
+   - 50 characters or fewer. Aim for 3 to 8 words. The script refuses longer lines, because they wrap and jump on an 80-column terminal.
    - No punctuation at the end. Claude Code adds "…" after each line.
    - Concrete and specific. Do not write generic poster lines.
    - Vary how the lines start. No two lines start with the same three words.

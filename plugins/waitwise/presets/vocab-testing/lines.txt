@@ -1,96 +1,96 @@
-Flaky test — a test that passes or fails at random on the same code, so a red build no longer means a real bug
-Property-based testing — you state a rule true for any input, and a tool tries hundreds of inputs to break it
-Vacuously true — when "all tests passed" only because zero tests ran: a green check that checked nothing
-Regression test — a test written for a bug you fixed, so the same bug cannot come back without a red build
-Characterization test — a test that records what old code does now, so you can change it without surprises
-Snapshot test — a test that saves an output once and fails when it changes, even when the change is fine
-Mutation testing — a tool puts small bugs in your code and checks that at least one test fails for each one
-Equivalent mutant — a change by mutation testing that does not change behavior, so no test can ever catch it
-Test oracle — how a test knows the right answer; without one, a test can only check that nothing crashed
-Test double — any fake object that takes the place of a real one in a test, such as a stub, mock, or fake
-Mock — a fake object that records calls, so the test can check that the code called it in the right way
-Stub — a fake that gives fixed answers, so the test does not need the real database or network
-Fake — a simple working version of a real part, such as an in-memory database used only in tests
-Spy — a wrapper that lets the real code run but records each call, so the test can check them later
-Test fixture — the fixed data and setup that a test starts from, so every run begins in the same state
-Arrange-act-assert — a test layout in three steps: set up the state, do one action, then check the result
-Given-when-then — a way to write a test as a short story: the start state, the action, the expected result
-Test pyramid — the advice to write many fast unit tests, fewer integration tests, and few end-to-end tests
-Unit test — a small, fast test that checks one function or class alone, with no network or disk
-Integration test — a test that checks that two or more real parts work together, such as code and its database
-End-to-end test — a test that uses the full app like a user does, from the screen to the database and back
-Smoke test — a quick check that the main paths work at all, run before the slower and deeper tests
-Acceptance test — a test that checks that a feature does what the user or customer asked for
-Contract test — a test that checks that a service and its client agree on the shape of requests and answers
-Visual regression test — a test that compares screenshots before and after a change, so a moved button fails
-Exploratory testing — a person uses the app freely, with no script, to find bugs that planned tests miss
-Parameterized test — one test body that runs once for each row in a table of inputs and expected outputs
-Code coverage — the share of code lines that tests run; it shows what ran, not what the tests checked
-Branch coverage — the share of if/else paths that tests take, which finds untested else cases that lines hide
-Test isolation — when each test makes and cleans its own state, so the tests pass in any order
-Test pollution — when one test leaves state behind, such as a database row, that breaks a later test
-Boundary value analysis — you test at the edges of each range, such as 0, 1, and the max, where bugs hide most
-Equivalence partitioning — you split inputs into groups that act the same and test one value from each group
-Pairwise testing — you test every pair of option values, not every combination, to find most bugs fast
-Edge case — an input at the limit of what code expects, such as an empty list, zero, or a very long name
-Off-by-one error — when a loop goes one step too far or stops one step short, such as < in place of <=
-Happy path — the normal flow where all input is valid and nothing fails; testing only it misses most bugs
-Unhappy path — the flows where input is bad or something fails, such as a timeout or an empty form
-Fuzzing — a tool sends random or broken input to code for a long time to find crashes and hangs
-Shrinking — when a property test finds a failing input and cuts it down to the smallest input that still fails
-Delta debugging — you cut a failing input or change set in halves again and again until only the cause is left
-Counterexample — one concrete input that proves a claim false, such as the input that a property test reports
-Invariant — a rule that must always stay true, such as "the account balance is never below zero"
-Precondition — what must be true before a function runs, such as "the list is sorted" for a binary search
-Postcondition — what a function promises is true after it runs, such as "the output is sorted"
-Loop invariant — a fact that is true before and after each pass of a loop, used to prove the loop is correct
-Assertion — a check in code or a test that stops with an error when a value is not what you expected
-Design by contract — functions state what they need and what they promise, and the code checks both as it runs
-Round-trip property — when encode then decode gives back the original input, a strong check for parsers
-Metamorphic testing — you check how outputs relate: "a search with one more filter never returns more"
-Differential testing — you run two versions of code on the same inputs and flag every output that differs
-Exhaustive testing — you test every possible input, which works only for small sets, such as all 65,536 values
-Model checking — a tool visits every state a system can reach, to prove a rule holds or find where it breaks
-Formal verification — a math proof that code meets its spec for all inputs, not only the inputs that tests try
-Test-driven development — you write a failing test first, then the smallest code that passes it, then clean up
-False positive — when a check reports a problem that is not real, such as a linter warning on correct code
-False negative — when a check misses a real problem, such as a test that passes on broken code
-Tautological test — a test that gets its expected value with the same logic as the code, so it finds no bugs
-Over-mocking — when a test mocks so much that it checks only the mocks and passes while the real code fails
-Brittle test — a test that fails on harmless changes, such as a renamed private method, when nothing broke
-Assertion roulette — when a test has many unlabeled checks, so a failure does not tell you which one broke
-Mystery guest — when a test depends on outside data, such as a file, that you cannot see in the test itself
-Seed — the start value for random numbers; a fixed seed makes a random test fail the same way each time
-Deterministic — when the same input always gives the same output, so you can repeat a failure at will
-Fake clock — a clock that the test controls, so code that waits a day can be tested in a millisecond
-Seam — a place where a test can change behavior without editing the code there, such as a parameter for a fake
-Monkey patching — you replace a function at runtime, often in tests, to change what it does without editing it
-Fault injection — you add failures on purpose, such as a dropped connection, to check that code handles them
-Heisenbug — a bug that goes away or changes when you try to look at it, for example when you add a log line
-Git bisect — a binary search through commit history that finds the exact commit that added a bug
-Minimal reproducible example — the smallest code and steps that still show the bug, so others can see it
-Rubber duck debugging — you explain the code line by line to an object, and often find the bug as you talk
-Scientific debugging — you state one guess about the cause, test it with one change, and drop it if false
-Breakpoint — a mark where the debugger stops the program, so you can look at every value at that moment
-Stack trace — the list of function calls that led to an error, from where it was raised back to the start
-Core dump — a file with the memory of a crashed program, so you can debug the crash after it happened
-Time-travel debugging — a debugger that records a run, so you can step back to see where a value went wrong
-Error swallowing — when code catches an error and does nothing, so the failure hides and shows up elsewhere
-Silent failure — when something breaks but no error, log, or alert shows it, so no one knows for days
-Undefined behavior — when the language rules do not say what code does, such as reading past an array in C
-Floating-point error — when 0.1 + 0.2 is not exactly 0.3, so equality checks on decimal numbers fail
-Truthy — a value that counts as true in an if; in JavaScript 0 and "" do not, a common cause of bugs
-Short-circuit evaluation — when "a && b" skips b if a is false, so any side effect in b does not happen
-De Morgan's laws — "not (a and b)" is the same as "not a or not b", which helps fix inverted if conditions
-Contrapositive — "if A then B" is the same as "if not B then not A", but it is not the same as "if B then A"
-Affirming the consequent — the logic error "good code passes tests, the tests pass, so the code is good"
-Static analysis — tools that find bugs by reading code without running it, such as a value that can be null
-Linter — a tool that reads code without running it and flags likely bugs and style problems
-Cyclomatic complexity — a count of the separate paths through a function; a high count means many tests needed
-Magic number — a raw number in code with no name, such as 86400, so readers must guess what it means
-Dead code — code that never runs or whose result no one uses, which adds cost and confusion but no value
-Bikeshedding — when a review spends a long time on small, easy topics and skips the hard, important ones
-Nit — a small review comment on style or naming that the author can fix but that should not block the merge
-Merge queue — a queue that tests each change on top of the latest main before merge, so main stays green
-Hermetic build — a build that uses only declared inputs, never the network, so it gives one result anywhere
-Ratchet — a CI rule that lets a number only get better, such as a warning count that can drop but never rise
+Flaky test — passes or fails at random, same code
+Property-based testing — rule tried on many inputs
+Vacuously true — all passed because none ran
+Regression test — keeps a fixed bug from returning
+Characterization test — pins old code's behavior
+Snapshot test — fails when saved output changes
+Mutation testing — tests must catch planted bugs
+Equivalent mutant — mutant with identical behavior
+Test oracle — how a test knows the right answer
+Test double — any fake in place of a real object
+Mock — fake that checks how the code called it
+Stub — a fake that gives fixed answers
+Fake — simple working version, e.g. in-memory DB
+Spy — real code runs, but each call is recorded
+Test fixture — the fixed start state of a test
+Arrange-act-assert — set up, do one action, check
+Given-when-then — start state, action, result
+Test pyramid — many unit tests, fewer E2E tests
+Unit test — small fast test of one function alone
+Integration test — checks real parts work together
+End-to-end test — runs the full app like a user
+Smoke test — quick check that the app works at all
+Acceptance test — feature does what the user asked
+Contract test — client and service agree on API
+Visual regression test — compares UI screenshots
+Exploratory testing — free, unscripted bug hunting
+Parameterized test — one test, many input rows
+Code coverage — % of lines tests run (not check)
+Branch coverage — % of if/else paths tests take
+Test isolation — each test owns its own state
+Test pollution — leftover state breaks later tests
+Boundary value analysis — test edges: 0, 1, max
+Equivalence partitioning — 1 test per input class
+Pairwise testing — all pairs, not all combinations
+Edge case — input at the limit, like [] or zero
+Off-by-one error — loop runs one step too many/few
+Happy path — the normal flow where nothing fails
+Unhappy path — flows with bad input or failures
+Fuzzing — random or broken input to find crashes
+Shrinking — reduce a failing input to its minimum
+Delta debugging — halve failing input to its cause
+Counterexample — one case that proves a rule false
+Invariant — a rule that must always stay true
+Precondition — must be true before a function runs
+Postcondition — what a function promises when done
+Loop invariant — fact true at each pass of a loop
+Assertion — a check that fails if a value is wrong
+Design by contract — pre/postconditions as checks
+Round-trip property — decode(encode(x)) == x
+Metamorphic testing — check rules between outputs
+Differential testing — run 2 versions, flag diffs
+Exhaustive testing — test every possible input
+Model checking — check every reachable state
+Formal verification — proving code meets its spec
+Test-driven development — test first, then code
+False positive — a false alarm: no real problem
+False negative — a check misses a real problem
+Tautological test — test copies the code's logic
+Over-mocking — tests check mocks, not real code
+Brittle test — fails on harmless changes
+Assertion roulette — can't tell which check failed
+Mystery guest — test needs hidden outside data
+Seed — start value for randomness; fix to repeat
+Deterministic — same input, always the same output
+Fake clock — a clock the test controls: no waits
+Seam — a place to swap behavior without editing
+Monkey patching — replace a function at runtime
+Fault injection — break things on purpose to test
+Heisenbug — a bug that changes when you observe it
+Git bisect — binary search for the bad commit
+Rubber duck debugging — explain code to a toy duck
+Scientific debugging — guess a cause, test, repeat
+Breakpoint — where the debugger pauses the program
+Stack trace — list of calls that led to an error
+Core dump — memory file of a crashed program
+Time-travel debugging — record a run, then rewind
+Error swallowing — catch an error and do nothing
+Silent failure — a break with no error or alert
+Undefined behavior — spec leaves the result open
+Floating-point error — 0.1 + 0.2 != 0.3 in floats
+Truthy — true in an if; in JS 0 and "" are not
+Short-circuit evaluation — a && b skips b if !a
+De Morgan's laws — !(a && b) == !a || !b
+Contrapositive — if A then B = if not B then not A
+Static analysis — find bugs without running code
+Linter — flags likely bugs and style problems
+Cyclomatic complexity — number of paths in code
+Magic number — unnamed raw number, such as 86400
+Dead code — code that never runs or is never used
+Bikeshedding — debate trivia, skip the hard parts
+Nit — small style comment that should not block
+Merge queue — tests each change on latest main
+Hermetic build — only declared inputs, no network
+Ratchet — CI rule: a metric can only get better
+Golden file — saved expected output for a test
+Mutation score — share of planted bugs tests catch
