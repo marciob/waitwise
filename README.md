@@ -100,6 +100,18 @@ Select "Custom theme" in the setup. Claude asks for a theme, a tone and a langua
 - The script `plugins/waitwise/scripts/spinner.py` writes only the `spinnerVerbs` key. It does not change other settings.
 - The first time you install a list, the script saves your old `spinnerVerbs` value in `waitwise-state.json`. The `restore` command uses this file.
 - If `settings.json` is not valid JSON, the script stops and changes nothing.
+- If you use more than one Claude Code account, each with its own config folder (such as `~/.claude-work`), each folder has its own spinner list. The setup finds folders named `~/.claude-*` that have a `settings.json` and asks whether to install in all of them.
+
+## Update
+
+To get new presets, run these commands, then run `/waitwise:setup` again:
+
+```
+claude plugin marketplace update waitwise
+claude plugin update waitwise@waitwise
+```
+
+An update does not change your spinner. The list in `settings.json` stays the same until you run the setup.
 
 ## Uninstall
 
