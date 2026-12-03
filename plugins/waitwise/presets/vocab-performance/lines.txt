@@ -1,0 +1,97 @@
+p99 — the time that 99% of requests finish under, so the slowest 1 in 100 users waits longer than this
+Tail latency — the slow end of response times, which a good average can hide from you
+Throughput — how much work a system finishes per second, like requests served or rows written
+Latency — how long one request takes from start to end, while the user waits for it
+Little's Law — items in a system equal arrival rate times time inside, so slower requests mean longer queues
+Amdahl's Law — the part you cannot run in parallel limits your speedup, however many cores you add
+Hot path — the code that runs most often, where a small saving matters more than anywhere else
+Flame graph — a chart of where CPU time goes: the wider a function's bar, the more time it took
+Sampling profiler — a tool that checks which code runs many times a second, to find where time goes cheaply
+Instrumentation — code you add to measure timings and counts, so you can see what the program really does
+Microbenchmark — a timing test of one small piece of code, which can mislead if real use is different
+Warm-up — the first runs, before caches and the JIT are ready, which you skip when you measure speed
+Coordinated omission — when a load tool waits for slow replies before it sends more, so it hides bad latency
+Load test — when you send the traffic you expect to a system, to check that it stays fast enough
+Stress test — when you push load past the limit, to find where and how the system breaks
+Soak test — when you run normal load for many hours, to find slow leaks that short tests miss
+Spike test — when you send a sudden jump in traffic, to see if the system survives a rush like a launch
+Capacity planning — how you estimate the servers you need before traffic grows, not after the system breaks
+Saturation — when a resource is fully busy and new work must wait in a queue
+Utilization — the share of time a resource is busy; near 100% busy, the wait in the queue grows very fast
+Bottleneck — the slowest part that limits the whole system, so speeding up other parts does not help
+USE method — you check Utilization, Saturation and Errors for each resource to find a bottleneck fast
+Napkin math — a quick rough calculation of size and speed before you build, to catch a bad design early
+Cache hit ratio — the share of reads served from the cache; a low ratio means the cache adds cost, not speed
+Cache stampede — when a popular cache entry expires and many requests rebuild it at the same time
+Cache invalidation — how you drop or update cached data when the source changes, so users do not see old data
+Cache warming — when you fill a cache before traffic arrives, so the first users do not get slow misses
+TTL — time to live: how long a cached item stays valid before it must be fetched again
+LRU — least recently used: an eviction rule that removes the item that was not used for the longest time
+Eviction — when a full cache removes items to make room for new ones
+Write-through cache — each write goes to the cache and the database together, so the two always agree
+Write-back cache — a cache that saves writes to storage later: faster, but a crash loses the unsaved ones
+Cache-aside — the app checks the cache first; on a miss it reads the database and puts the result in the cache
+Stale-while-revalidate — when you serve the old cached copy at once and fetch a fresh one in the background
+Memoization — when a function saves its results by input, so the same call later returns at once
+Negative caching — when you also cache "not found" answers, so missing keys do not hit the database each time
+CDN — a content delivery network: servers near users that keep copies of files, so pages load faster
+Edge caching — when responses are stored on servers close to users, so requests do not travel to your origin
+Cache key — the data that names a cached item; if it misses a field like language, users get the wrong copy
+Hot key — when one key gets most of the traffic, so one cache or database node is overloaded
+Memory leak — when a program keeps memory it no longer needs, so usage grows until it crashes
+GC pause — when the runtime stops your code to free memory, which can cause sudden slow requests
+Allocation rate — how fast code creates new objects; a high rate means more garbage collection work
+Object pooling — when you reuse objects instead of making new ones, to cut allocation and GC cost
+Heap snapshot — a full picture of the objects in memory at one moment, used to find what holds memory
+Retained size — the memory that is freed if you remove one object, with all the objects that only it holds
+Memory fragmentation — when free memory is split into small gaps, so a large block does not fit
+Working set — the memory a program uses right now; if it does not fit in RAM, speed drops a lot
+Swapping — when the OS moves memory to disk because RAM is full, which makes the program very slow
+OOM killer — the part of Linux that stops a process when memory runs out, often the biggest one
+Cache locality — when data used together sits close in memory, so the CPU cache serves it fast
+Cache miss — when the data is not in the cache, so it must come from a slower place
+Branch misprediction — when the CPU guesses the wrong side of an if, and must throw away the work it did
+SIMD — one CPU instruction that works on many values at once, like adding 8 numbers in one step
+Vectorization — when a loop is changed to use SIMD instructions, so it processes many items per step
+CPU-bound — when the CPU is the limit, so a faster CPU helps but faster disks do not
+I/O-bound — when the program waits on disk or network most of the time, so more CPU does not help
+Inlining — when the compiler puts a function's body where it is called, to skip the cost of the call
+JIT compilation — when code is compiled to machine code while it runs, which often makes hot code much faster
+Big O — how running time grows with input: O(n²) is fine for 100 items but too slow for 1 million
+Amortized cost — the average cost per operation over many runs, even if a few single runs are slow
+Zero-copy — when data moves from disk to network without extra copies in memory, which saves CPU time
+Batching — when you group many small operations into one, so a fixed cost is paid once, not per item
+Lazy loading — when you load something only when it is needed, like images further down as the user scrolls
+Prefetching — when you load data before it is asked for, so it is ready when the user needs it
+Connection pooling — when you keep open connections to reuse, so each request skips the slow setup
+Keep-alive — when one network connection stays open for many requests, to skip a new handshake each time
+Compression — when you make data smaller before you send it, with gzip or Brotli, to cut transfer time
+Round-trip time — the time for a message to go to a server and for the reply to come back
+Head-of-line blocking — when one slow item at the front of a queue holds up all the items behind it
+Nagle's algorithm — when TCP holds small writes to join them, which can add delay to small messages
+Time to first byte — how long until the first byte of the response arrives, showing server and network delay
+First Contentful Paint — when the first text or image appears on screen after a user opens the page
+Largest Contentful Paint — when the biggest image or text block on screen appears; a key Core Web Vital
+Interaction to Next Paint — how fast the page shows a visible change after a click, tap or key press
+Cumulative Layout Shift — how much content jumps while the page loads, like a button that moves as you tap
+Core Web Vitals — Google's metrics for load speed, response and visual stability, which affect search rank
+Total Blocking Time — how long long tasks block the main thread during load, so taps get no response
+Long task — any work on the browser main thread that takes over 50 ms and blocks user input
+Main thread — the browser thread that runs JavaScript, layout and paint, so heavy scripts freeze the page
+Render-blocking resource — a CSS or script file the browser must load before it can show the page
+Critical rendering path — the steps from HTML to pixels on screen; a shorter path means a faster first view
+Code splitting — when you break JavaScript into smaller files, so each page loads only the code it needs
+Tree shaking — when the build removes code that is never used, so the bundle gets smaller
+Bundle size — the total size of JavaScript sent to the browser; a bigger bundle loads and runs slower
+Hydration — when JavaScript attaches to server-rendered HTML to make it interactive, which can delay clicks
+Layout thrashing — when code reads and writes layout again and again, so the browser recalculates many times
+Preload — a hint that tells the browser to fetch an important file early, like the main font
+Preconnect — a hint that opens a connection to another server early, so later requests to it start faster
+Real user monitoring — when you measure speed on real users' devices, not only in lab tests
+Performance budget — a limit like "under 200 KB of JavaScript" that fails the build if you go over it
+Performance regression — when a change makes the code slower than before, often caught by benchmarks in CI
+Cold start — when the first request to a new serverless instance is slow because it must start up first
+Load shedding — when an overloaded server rejects some requests on purpose, so the rest still get served
+Queueing delay — the time a request waits in line before work on it starts, which grows fast under heavy load
+Off-CPU time — the time a thread waits for disk, locks or network, which CPU profilers do not show
+Perceived latency — how slow a wait feels, not how slow it is: instant feedback makes it feel shorter

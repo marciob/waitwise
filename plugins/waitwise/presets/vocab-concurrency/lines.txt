@@ -1,0 +1,92 @@
+Race condition — when the result depends on which thread runs first, so a bug shows up only sometimes
+Data race — when two threads touch the same memory at once and at least one writes, with no lock between them
+Deadlock — when two threads each hold a lock the other needs, so both wait forever and nothing moves
+Livelock — when threads keep reacting to each other and stay busy, but none of them makes progress
+Starvation — when a thread never gets the lock or the CPU because others always get it first
+Mutex — a lock that lets only one thread at a time into a piece of code, so shared data stays consistent
+Critical section — the part of the code that touches shared data, so only one thread may run it at a time
+Semaphore — a counter that lets at most N threads in at once, for example 10 open database connections
+Read-write lock — a lock that lets many readers in together but gives a writer the data all alone
+Spinlock — a lock where a waiting thread loops and checks again, fast for short waits but burns CPU
+Condition variable — a way for a thread to sleep until another thread signals that something changed
+Spurious wakeup — when a waiting thread wakes with no signal, so you must check the condition in a loop
+Lost wakeup — when the signal comes before the thread starts to wait, so it sleeps forever
+Atomic operation — a change that other threads see as all done or not done, never half done
+Compare-and-swap — an atomic step that writes a new value only if the old value is still what you expect
+ABA problem — when a value changes from A to B and back to A, so compare-and-swap thinks nothing changed
+Lock-free — a design where some thread always makes progress, even if another thread stops in the middle
+Wait-free — a design where every thread finishes its step in a fixed number of moves, no matter what others do
+Obstruction-free — a design where a thread finishes if it runs alone, but may retry forever under contention
+Memory model — the rules for when a write by one thread becomes visible to another thread
+Happens-before — the rule that if A happens-before B, then B is sure to see everything A wrote
+Memory barrier — an instruction that stops the CPU and compiler from moving reads and writes across it
+Instruction reordering — when the compiler or CPU runs your code in a new order that one thread cannot notice
+Acquire-release — paired atomics: what a thread wrote before a release is visible after the matching acquire
+Relaxed ordering — an atomic with no ordering promise, fine for a counter but wrong for a ready flag
+Visibility — whether a write by one thread can be seen by another, which may need a lock or barrier
+Volatile — a keyword that forces real memory reads, but in C and C++ it does not make code thread-safe
+Torn read — when a thread reads a value while another writes it and gets half old and half new bytes
+False sharing — when two threads write different variables on the same cache line and slow each other down
+Thread-safe — code that stays correct when many threads call it at the same time
+Reentrant — a function that is safe to call again before the first call ends, for example from a signal
+Reentrant lock — a lock that the same thread can take again without deadlocking on itself
+Lock ordering — when all code takes locks in the same fixed order, so a deadlock cycle cannot form
+Lock contention — when many threads want the same lock at once and spend their time waiting for it
+Lock granularity — how much data one lock protects: one big lock is simple, many small locks run faster
+Lock convoy — when threads line up behind one lock so the program moves at the speed of one thread
+Priority inversion — when a low-priority thread holds a lock and blocks a high-priority thread that needs it
+Priority inheritance — when a thread that holds a lock gets the priority of the most urgent waiting thread
+Double-checked locking — check, lock, check again: fast lazy setup that breaks without proper memory ordering
+Check-then-act — when code checks a condition and then acts on it, but another thread changes it in between
+Read-modify-write — read a value, change it, write it back: not atomic, so two counters++ can lose one update
+TOCTOU — time of check to time of use: a file or value changes after you checked it but before you used it
+Thread confinement — keeping data inside one thread only, so it needs no lock at all
+Thread-local storage — a variable where each thread has its own copy, so threads never share it
+Copy-on-write — readers share one copy, and a writer makes a private copy to change, then swaps it in
+Read-copy-update — readers run with no lock while writers publish a new version and free the old one later
+Safe publication — making a new object visible to other threads only after it is fully built
+Thread pool — a fixed group of threads that take jobs from a queue, so you do not start a thread per job
+Work stealing — when an idle thread takes jobs from the queue of a busy thread to keep all cores busy
+Producer-consumer — one side puts work into a shared queue and the other side takes it out
+Bounded queue — a queue with a size limit, so a fast producer must wait instead of using all the memory
+Channel — a pipe that threads or tasks use to send values to each other instead of sharing memory
+Actor model — each actor owns its state and talks only by messages, so no two threads touch the same data
+Fork-join — split a job into parts that run in parallel, then wait for all parts and combine the results
+Barrier — a point where every thread must arrive before any thread can continue
+Latch — a one-time gate that opens when a count reaches zero, for example after all workers start
+Future — a placeholder for a result that is not ready yet, which you can wait on later
+Promise — the writing side of a future: the code that will set the result or the error later
+Async/await — code that waits for I/O without blocking the thread, but still reads like normal code
+Event loop — one thread that takes the next ready event and runs its handler, again and again
+Blocking the event loop — when one slow sync call stops every other request on the same loop
+Cooperative multitasking — tasks run until they choose to yield, so one task that never yields stops all
+Preemptive scheduling — the scheduler can pause a thread at any moment to run another one
+Context switch — when the CPU saves one thread's state and loads another's, which costs time
+Green thread — a thread that the language runtime schedules instead of the operating system
+Coroutine — a function that can pause in the middle and resume later from the same point
+Fiber — a light thread that you switch to by hand, with its own stack but no OS scheduling
+Function coloring — when async functions can only be called from other async functions, which splits the code
+Structured concurrency — child tasks cannot outlive the block that started them, so no task leaks
+Cancellation — a way to tell running work to stop early and clean up, for example when the user leaves
+Cancellation token — an object passed to tasks that they check to learn they should stop
+Cancellation safety — when a task stopped at an await point leaves no data half written or lost
+Fire and forget — when you start a task and never wait for it, so its errors are lost in silence
+Unhandled rejection — when a promise fails and no code catches it, so the error disappears or crashes
+Concurrency vs parallelism — concurrency is managing many tasks at once, parallelism is running them at once
+Embarrassingly parallel — work that splits into parts that need nothing from each other
+Safety property — a promise that nothing bad ever happens, such as two threads never in the same section
+Liveness property — a promise that something good happens in the end, such as each request finishes
+Deadlock freedom — a promise that the system never reaches a state where every thread waits forever
+Starvation freedom — a promise that every thread that wants a lock will get it in the end
+Fairness — whether waiting threads get the lock in the order they asked, so none waits forever
+Mutual exclusion — the rule that at most one thread is inside a critical section at a time
+Thread sanitizer — a tool that runs your program and reports data races it sees, for example TSan
+Interleaving — one possible order in which the steps of two threads mix when they run together
+Message passing — threads share data by sending copies to each other, not by writing to the same memory
+Software transactional memory — shared memory changes run as transactions that retry if they conflict
+Optimistic concurrency — do the work without a lock, then check nothing changed and retry if it did
+Seqlock — readers retry if a counter changed during the read, so writers never wait for readers
+Hazard pointer — a way for lock-free code to mark memory in use so no thread frees it too early
+Async mutex — a lock you can hold across an await, so the task waits without blocking the thread
+Join — when one thread waits until another thread finishes before it continues
+Daemon thread — a background thread that does not keep the program alive when the main thread exits

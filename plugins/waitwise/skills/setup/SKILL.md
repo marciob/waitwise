@@ -1,7 +1,7 @@
 ---
 name: setup
-description: Set up what Claude Code shows in its spinner (the line shown while Claude works). Use when the user wants to install, change, customize or remove their spinner verbs, e.g. positive affirmations, Stoic wisdom, or a custom theme.
-argument-hint: "[preset-id | restore | status]"
+description: Set up what Claude Code shows in its spinner (the line shown while Claude works). Use when the user wants to install, change, customize or remove their spinner verbs, e.g. positive affirmations, expert vocabulary, language flashcards, or a custom theme.
+argument-hint: "[preset-id[,preset-id...] | restore | status]"
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py *)
 ---
 
@@ -13,7 +13,7 @@ All changes go through this script. Do not edit `settings.json` yourself.
 
 ```
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py list|status|restore
-python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --preset <id> [--mode replace|append]
+python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --preset <id>[,<id>...] [--mode replace|append]
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --file <path> [--mode replace|append]
 ```
 
@@ -22,7 +22,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/spinner.py apply --file <path> [--mode rep
 If the user gave an argument (`$ARGUMENTS`), do this and stop:
 - `restore`: run `restore` and tell the user the old spinner is back.
 - `status`: run `status` and describe the result in one or two sentences.
-- A preset id: run `apply --preset <id>` and go to step 4.
+- One preset id, or several separated by commas: run `apply --preset <ids>` and go to step 4.
 
 ## Steps
 
@@ -30,8 +30,10 @@ If the user gave an argument (`$ARGUMENTS`), do this and stop:
 2. Use AskUserQuestion to ask which use case the user wants. AskUserQuestion shows at most 4 options, so ask in two steps:
    1. Ask for the group. Make one option for each `group` value in the preset list, and describe it with the names of its presets. Also add one option labeled "Custom theme", described as "Tell me a theme and I write the list for you".
    2. If the user selected a group with more than one preset, ask for the preset in that group. Use the preset `name` as the label and the `description` plus the line count as the description. If the group has more than 4 presets, show the 3 most likely ones; the user can type another one in "Other".
+   3. If the presets of the group have a `subgroup` value (for example "Expert vocabulary"), ask this question instead of step 2. Set `multiSelect: true`. Make one option for each `subgroup` value, and describe it with the names of its presets. If there are 3 subgroups or fewer, also add one option labeled "All areas". The user can select more than one option.
 3. Apply the choice:
    - **A preset**: run `apply --preset <id>`.
+   - **Subgroups**: run `apply --preset <id>,<id>,...` with every preset in the selected subgroups. "All areas" selects every preset in the group.
    - **Custom theme**: follow "Write a custom list" below.
 4. Tell the user what is installed now and that they can see it in the spinner of their next message. Also tell them how to undo it: `/waitwise:setup restore`.
 

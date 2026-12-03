@@ -1,0 +1,101 @@
+Affordance — what an object's look tells you it can do, like a raised button that invites a press
+Signifier — a visible clue that shows where and how to act, like an underline that marks text as a link
+Norman door — a door whose design makes you push when you must pull: the classic case of a misleading design
+Fitts's law — a target is faster to hit when it is big and close, so make the main buttons large and near
+Hick's law — the more choices you show at once, the longer people take to decide, so cut menus to what matters
+Jakob's law — users expect your site to work like the other sites they use most, so follow known patterns
+Tesler's law — every task has some complexity you cannot remove, only move from the user to the system
+Peak-end rule — people judge an experience by its most intense moment and its end, not by the average
+Serial position effect — people remember the first and last items of a list best, so put key items there
+Von Restorff effect — the one item that looks different from the rest is the one people notice and remember
+Aesthetic-usability effect — people think a beautiful design is easier to use and forgive its small problems
+Goal-gradient effect — people speed up as they get near a goal, like a coffee card that starts with 2 stamps
+Progressive disclosure — you show only the basic options first and keep advanced ones one step away
+Empty state — what a screen shows before there is data, like "No projects yet" with a button to create one
+Skeleton screen — gray blocks in the shape of the coming content, shown while the real content loads
+Inline validation — when a form checks each field as you fill it in, not only after you press submit
+Dark pattern — a design that tricks people into acting against their own interest, like a hidden cancel link
+Confirmshaming — when the decline button makes you feel guilty, like "No thanks, I don't like saving money"
+Roach motel — when signing up takes one click but canceling takes a phone call: easy in, hard out
+Mental model — what users believe about how a system works, which decides what they expect to happen
+Gulf of execution — the gap between what users want to do and the actions they can find in the interface
+Gulf of evaluation — the gap between what the system did and what users can tell from the screen
+Recognition rather than recall — show options people can see and pick, so they do not need to remember them
+Destructive action — an action that deletes data or cannot be reversed, so it needs a clear warning or an undo
+Modal dialog — a window that blocks the rest of the page until you answer it or close it
+Mode error — when you act as if the system is in one mode but it is in another, like typing with caps lock on
+Focus trap — keeping keyboard focus inside an open dialog, so Tab cannot move to the page behind it
+Focus indicator — the visible outline that shows which element gets keyboard input now; never remove it
+Focus management — moving keyboard focus on purpose, like into a dialog when it opens and back when it closes
+Focus order — the order in which Tab moves through controls, which must follow the visual reading order
+Skip link — a link that appears on the first Tab and lets keyboard users jump past the menu to the content
+Screen reader — software that reads the screen aloud for blind users, based on the page structure and labels
+Accessible name — the text a screen reader says for an element, taken from its label, content, or aria-label
+ARIA live region — a page area whose changes a screen reader announces, like "Saved" after you submit a form
+Semantic HTML — using elements for their meaning, like button for actions, so assistive tools understand them
+Alt text — a text description of an image for screen readers; it stays empty for images that only decorate
+Contrast ratio — how different text and background brightness are; WCAG AA needs 4.5:1 for normal text
+WCAG — the main web accessibility standard, with levels A, AA, and AAA; most laws and contracts ask for AA
+Touch target size — the area you can tap on a control; about 44 by 44 points so fingers do not miss it
+Reduced motion — a system setting that asks apps to cut animation, for people who get dizzy from movement
+Accessibility tree — the simple version of a page that the browser gives to screen readers and other tools
+Landmark regions — page areas like header, nav, main, and footer that screen reader users can jump between
+Heading hierarchy — headings h1 to h6 in a logical order, so screen reader users can skim a page by headings
+Reflow — when content fits a narrow width with no side scrolling, even when users zoom the page to 400 percent
+Curb-cut effect — when a feature made for disabled people helps everyone, like captions in a loud bar
+Inclusive design — design for the full range of people, like one hand busy, low vision, or a slow connection
+Visual hierarchy — how size, weight, color, and space show what to read first, second, and last
+Visual weight — how strongly an element pulls the eye, from its size, color, contrast, and position
+F-pattern — how people scan text-heavy pages: across the top, then down the left side, reading less each line
+Gestalt principles — rules for how eyes group things, like items close together look like they belong together
+White space — empty space around items that groups them, separates sections, and makes a page easy to scan
+Type scale — a fixed set of font sizes with a ratio between steps, so all headings and text stay consistent
+8-point grid — spacing in multiples of 8 pixels, so every gap on every screen comes from one small set
+Measure — the length of a line of text; about 45 to 75 characters per line is easiest to read
+Optical alignment — aligning by what looks right, not by exact pixels, like a play icon moved a bit right
+Design tokens — named values for color, spacing, and type, like color-primary, shared by design and code
+Design system — a shared set of components, rules, and tokens so every screen looks and works the same way
+Primary action — the one main thing a screen wants you to do, shown as the strongest button on it
+Interaction states — the looks a control needs: default, hover, focus, pressed, disabled, loading, and error
+Information architecture — how content is grouped, labeled, and linked so people can find what they need
+Card sorting — users sort topics into groups, which shows how they expect the content to be organized
+Tree testing — users try to find items in a plain text menu, which tests your navigation without visual design
+Breadcrumbs — a trail like Home > Shoes > Running that shows where you are and lets you go up a level
+Information scent — clues in links and labels that tell users if a click will lead to what they want
+Faceted navigation — filters on many attributes at once, like size, color, and price, to narrow a long list
+Pogo-sticking — when users jump back and forth between a list and its detail pages because the list lacks info
+Dead end — a screen with no next step and no way back, like an error page with no link to go home
+Usability testing — you watch real users try real tasks with your product to see where they get stuck
+Think-aloud protocol — users say their thoughts while they do a task, so you hear why they get confused
+Heuristic evaluation — experts check an interface against known usability rules, like Nielsen's 10 heuristics
+Cognitive walkthrough — you act as a new user and ask at each step if they would know what to do next
+Severity rating — a score for each usability problem by how often and how badly it hurts users
+Task success rate — the share of users who finish a task without help, the most basic usability metric
+System Usability Scale — a 10-question survey that gives a usability score from 0 to 100, known as SUS
+Persona — a short profile of a typical user, based on research, that keeps the team designing for real needs
+User journey map — a timeline of the steps, feelings, and pain points a user has while reaching a goal
+Contextual inquiry — you watch and interview users where they work, to see what they do, not what they say
+Diary study — users record their experiences over days or weeks, which shows habits a single session misses
+Say-do gap — when what people say they do is not what they actually do, so watch behavior, not opinions
+Leading question — a research question that suggests the answer, like "How easy was that?"
+Affinity diagram — research notes grouped by theme on a wall or board, to find patterns in what users said
+Hawthorne effect — when people act differently because they know someone is watching, which can skew a test
+Wireframe — a simple low-detail sketch of a screen layout, with no colors or real content
+Error prevention — designing so mistakes cannot happen, like graying out past dates in a booking calendar
+Forcing function — a design that blocks the next step until you do the right thing, like a car that needs park
+Feedforward — showing what will happen before you act, like a button that says "Delete 3 files", not "OK"
+Microcopy — the small words in an interface, like button labels and error messages, that guide each action
+Visibility of system status — the interface always shows what is going on, like a progress bar on upload
+Cognitive load — the mental effort a screen asks for; less to read, remember, and decide makes it easier
+Chunking — splitting information into small groups, like a phone number shown as 555 123 4567, not 5551234567
+Banner blindness — when users ignore anything that looks like an ad, even real content shaped like a banner
+Change blindness — when users miss a change on screen, like an updated total, because nothing drew their eye
+Satisficing — when users pick the first option that seems good enough, not the best one, and skip the rest
+Paradox of the active user — people skip the manual and start using the software at once, so it must teach
+Accelerators — shortcuts like keyboard keys that speed up expert users without getting in the way of beginners
+Command palette — a search box, often opened with Cmd+K, that runs any action when you type its name
+Discoverability — how easily users find a feature without help; hidden swipe gestures score low
+Rage click — when a user clicks the same spot many times fast, a sign that something looks clickable but fails
+Thumb zone — the part of a phone screen a thumb reaches easily, so key actions go near the bottom
+Text expansion — translated text is often 30 percent longer or more, as in German, so layouts need extra room
+Optimistic UI — when the like turns red at once, before the server answers, and undoes if the server says no

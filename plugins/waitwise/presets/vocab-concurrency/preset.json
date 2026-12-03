@@ -1,0 +1,7 @@
+{
+  "name": "Concurrency",
+  "description": "Expert terms with plain definitions. Threads, locks, async code, memory models, safety and liveness.",
+  "language": "en",
+  "group": "Expert vocabulary",
+  "subgroup": "Systems"
+}

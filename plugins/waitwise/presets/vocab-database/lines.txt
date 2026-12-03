@@ -1,0 +1,100 @@
+Normalization — splitting data into tables so each fact lives in one place, so a name change is one update
+Denormalization — copying data into several tables on purpose so reads need fewer joins, but copies can drift
+Third normal form — every column depends on the key, the whole key, and nothing but the key
+ER diagram — a drawing of tables as boxes and their relations as lines, to plan a schema before you code it
+Primary key — the column that names each row and never repeats, like an order ID
+Surrogate key — an ID with no business meaning, like an auto number, used as the key instead of an email
+Natural key — a key taken from real data, like a tax number, which breaks when that real value changes
+Composite key — a key made of two or more columns together, like (user_id, course_id) for an enrollment
+Foreign key — a column that must point to a real row in another table, so an order cannot name a ghost user
+Unindexed foreign key — a foreign key with no index, so deleting one parent row scans the whole child table
+Unique constraint — a rule that rejects a second row with the same value, like two accounts on one email
+Check constraint — a rule the database tests on every write, like "price must be greater than zero"
+NOT NULL — a rule that a column must always have a value, so missing data fails at write time, not later
+Exclusion constraint — a Postgres rule that rejects overlapping rows, like two bookings of one room at once
+Deferrable constraint — a rule the database checks only at commit, so rows can break it for a moment
+Referential integrity — when every link between tables points to a row that really exists
+Orphan rows — child rows whose parent was deleted, left pointing at nothing because no foreign key stopped it
+Cascade delete — when deleting a parent row also deletes its children, so removing a user removes their posts
+Soft delete — marking a row as deleted with a flag or date instead of removing it, so you can restore it
+Junction table — a table that links two others in a many-to-many relation, like students and classes
+Polymorphic association — one column that can point to rows in many tables, so no foreign key can check it
+EAV — entity-attribute-value: storing fields as name and value rows, flexible but slow and hard to query
+Star schema — a central table of events linked to tables that describe them, a common shape for reports
+Slowly changing dimension — how a report table keeps the history of a value that changes, like a city
+Temporal table — a table that keeps every past version of each row with dates, to ask "what was it then"
+Sequence — a database counter for new IDs; a rollback does not give numbers back, so gaps in IDs are normal
+UUIDv7 — a UUID that starts with a timestamp, so new IDs sort by time and keep the index compact
+NUMERIC — an exact decimal type for money, because a float stores 0.1 + 0.2 as 0.30000000000000004
+Timestamptz — a Postgres type for an exact moment in time, unlike timestamp, which ignores the time zone
+JSONB — Postgres stores JSON in a binary form you can index and query, for fields that differ per row
+Collation — the rules to compare and sort text, which decide if "a" equals "A" and where "é" goes
+Index — a sorted copy of some columns that lets the database find rows without reading the whole table
+B-tree — the default index shape: a sorted tree that finds one value or a range in a few steps
+Composite index — an index on several columns in order; it helps only queries that filter on the first ones
+Covering index — an index that holds every column a query needs, so the database never reads the table
+Partial index — an index on only some rows, like WHERE deleted_at IS NULL, so it stays small and fast
+Expression index — an index on a computed value, like lower(email), so case-free lookups can use it
+Hash index — an index that finds exact matches fast but cannot help with ranges or sorting
+GIN index — a Postgres index for values that hold many items, like arrays, JSON keys, or words in a text
+Trigram index — an index on three-letter pieces of text, so LIKE '%word%' searches can still be fast
+Vector index — an index that finds the rows whose embeddings are nearest to a query, for AI similarity search
+Full-text search — word search with stems and ranking, so "running" finds "run", unlike LIKE '%run%'
+Clustered index — when the table rows are stored in the order of an index, so range reads on that key are fast
+Cardinality — the number of different values in a column: high for email, low for a yes-or-no flag
+Selectivity — the share of rows a filter keeps: an index helps when it keeps few rows, not half the table
+Over-indexing — too many indexes, so every insert and update must change them all, even ones no query uses
+Sargable — a filter written so it can use an index: WHERE year(date) = 2024 cannot, a date range can
+Query plan — the steps the database picks to run a query: which indexes, which join method, in what order
+EXPLAIN ANALYZE — runs a query and shows its real plan, with row counts and time for each step
+Sequential scan — when the database reads every row of a table because no index fits the query
+Bitmap scan — a plan step that collects matching row spots from an index, then reads table pages in order
+Stale statistics — when the planner's data about a table is old, so it picks a slow plan; ANALYZE refreshes it
+Nested loop join — for each row on one side, look up matches on the other: fast for few rows, slow for many
+Hash join — a join that builds a lookup table from the smaller side, then checks each row of the larger side
+Merge join — a join that walks two inputs sorted on the join key side by side, like zipping two sorted lists
+Cartesian product — a join with no matching rule, so every row pairs with every row: 1,000 × 1,000 = 1,000,000
+Anti-join — a query for rows with no match, like users with no orders, often written with NOT EXISTS
+N+1 query — when code runs one query for a list, then one more per item: 100 posts means 101 queries
+ORM — a library that maps tables to objects in code; handy, but it can hide slow queries like N+1
+Window function — SQL that computes over related rows without merging them, like a running total per user
+CTE — a named subquery written with WITH at the top of a query, so a long query reads in steps
+Recursive CTE — a query that refers to itself to walk a tree, like all replies under one comment
+Correlated subquery — a subquery that uses the outer row's values, so it can run once per outer row
+LATERAL join — a join where the right side can use the left side's columns, like the top 3 orders per user
+Three-valued logic — in SQL a test can be true, false, or unknown (NULL), so NULL = NULL is not true
+Upsert — insert a row, or update it if it already exists, in one statement, like INSERT ... ON CONFLICT
+Keyset pagination — paging by "rows after the last ID seen", not OFFSET, so page 1000 is as fast as page 1
+Materialized view — a saved query result stored like a table: fast to read, but stale until you refresh it
+Server-side cursor — reading a huge result in chunks, so the app does not load a million rows into memory
+COPY — the Postgres command that loads or exports many rows at once, far faster than one INSERT per row
+Transaction — a group of changes that all succeed or all fail, so money never leaves one account only
+ACID — atomic, consistent, isolated, durable: the four promises a transaction makes about your data
+Isolation level — how much a transaction sees of other transactions running at the same time
+Read committed — you see only committed data, but reading the same row twice can give two answers
+Serializable — the strictest isolation level: the result is as if transactions ran one at a time
+Snapshot isolation — each transaction sees the data as it was when it started, not later commits
+Dirty read — when a transaction sees changes from another one that has not committed and may roll back
+Phantom read — when the same query run twice in one transaction returns new rows another one inserted
+Lost update — when two users read a value, both change it, and the second write erases the first
+Write skew — when two transactions each check a rule, then both write, and together they break the rule
+SELECT FOR UPDATE — locks the rows you read so no other transaction can change them until you commit
+SKIP LOCKED — makes a query pass over rows others have locked, so many workers can share one job table
+Advisory lock — a lock on a number your app picks, not on a row, so only one worker runs a given task
+Hot row — a row that many transactions update, like a global counter, so they wait in line for its lock
+Savepoint — a marker inside a transaction that you can roll back to without losing the work before it
+Idle in transaction — a session that opened a transaction and went quiet, holding locks and blocking cleanup
+Statement timeout — a limit that cancels any query that runs too long, so one bad query cannot hold the DB
+MVCC — the database keeps old versions of rows, so readers and writers do not block each other
+Write-ahead log — each change goes to a log before the data files, so the database can recover after a crash
+Vacuum — the Postgres cleanup that removes dead row versions so their space can be used again
+Table bloat — when a table or index holds much dead or empty space, so it is bigger and slower than its data
+Buffer pool — the memory where the database keeps recently used pages, so hot data does not need the disk
+LSM tree — a storage design that collects writes in memory and merges sorted files later, fast for writes
+Columnar storage — storing each column together instead of each row, so a sum over one column reads much less
+Schema migration — a versioned script that changes the database structure, run in order in every environment
+Expand and contract — change a schema in safe steps: add the new column, move code and data, then drop the old
+Backfill — filling a new column or table with values for old rows, usually in small batches
+CREATE INDEX CONCURRENTLY — builds a Postgres index without blocking writes; slower, and not in a transaction
+Lock timeout — makes a migration give up waiting for a lock, so it does not block every query behind it
+Point-in-time recovery — restore a database to an exact moment, like just before a bad DELETE
