@@ -34,6 +34,10 @@ Run these commands in a Claude Code session:
    ```
    /waitwise:setup
    ```
+   Or install all expert vocabulary areas at once:
+   ```
+   /waitwise:setup vocab
+   ```
 
 The new lines show in the spinner of your next message. You do not have to restart Claude Code.
 
@@ -44,6 +48,7 @@ The new lines show in the spinner of your next message. You do not have to resta
 | `/waitwise:setup` | Claude asks which use case you want and installs it. |
 | `/waitwise:setup <preset-id>` | Installs that preset immediately. |
 | `/waitwise:setup <id>,<id>` | Installs several presets as one list. |
+| `/waitwise:setup vocab` | Installs all 10 expert vocabulary areas. |
 | `/waitwise:setup status` | Shows what is installed now. |
 | `/waitwise:setup restore` | Puts back the spinner that you had before waitwise. |
 
@@ -59,7 +64,7 @@ The new lines show in the spinner of your next message. You do not have to resta
 
 ### Expert vocabulary
 
-Each line names an expert term and explains it in a few plain words. When you know the word, you can ask an AI agent for the thing it names. The setup asks for one or more areas: Product and UX, Systems, or Code.
+Each line names an expert term and explains it in a few plain words. When you know the word, you can ask an AI agent for the thing it names. The setup asks for one or more areas: Product and UX, Systems, or Code. To install all areas at once, run `/waitwise:setup vocab`.
 
 | ID | Area |
 |---|---|

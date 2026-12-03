@@ -29,6 +29,7 @@ If the user gave an argument (`$ARGUMENTS`), do this and stop:
 - `restore`: see "Other Claude Code accounts", run `restore`, and tell the user the old spinner is back.
 - `status`: run `status` and describe the result in one or two sentences.
 - One preset id, or several separated by commas: see "Other Claude Code accounts", run `apply --preset <ids>`, and go to step 4.
+- `vocab`: the same, with `apply --preset vocab`. It installs all expert vocabulary areas.
 
 ## Steps
 
