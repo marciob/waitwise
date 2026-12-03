@@ -4,6 +4,7 @@
 Commands:
   list                      Show the bundled presets as JSON.
   apply --preset ID[,ID...] Install one bundled preset, or several merged into one list.
+                            A prefix such as "vocab" selects every "vocab-*" preset.
   apply --file PATH         Install a custom list (one line per verb).
   status                    Show what is installed now.
   restore                   Put back the spinnerVerbs value from before waitwise.
@@ -115,6 +116,18 @@ def presets():
     return out
 
 
+def expand_ids(ids):
+    """A prefix such as "vocab" stands for every preset whose id starts with "vocab-"."""
+    out = []
+    for i in ids:
+        matches = sorted(d.name for d in PRESETS_DIR.glob(f"{i}-*") if (d / "lines.txt").exists())
+        if not (PRESETS_DIR / i / "lines.txt").exists() and matches:
+            out.extend(matches)
+        else:
+            out.append(i)
+    return list(dict.fromkeys(out))
+
+
 def cmd_list(_):
     print(json.dumps(presets(), indent=2, ensure_ascii=False))
 
@@ -123,7 +136,7 @@ def cmd_apply(args):
     if bool(args.preset) == bool(args.file):
         fail("use exactly one of --preset or --file.")
     if args.preset:
-        ids = [i.strip() for i in args.preset.split(",") if i.strip()]
+        ids = expand_ids(i.strip() for i in args.preset.split(",") if i.strip())
         lines_files = [PRESETS_DIR / i / "lines.txt" for i in ids]
         for i, f in zip(ids, lines_files):
             if not f.exists():
